@@ -1,33 +1,33 @@
 ---
 name: work
-description: Handle software work consistently by inferring whether the request is an idea, bug, implementation task, or issue batch; choose LifeOS or GitHub as the durable record; investigate, execute, and verify with the appropriate approval boundary. Use only when explicitly invoked.
+description: Implement defined software work or execute repository issues while maintaining the appropriate durable record. Use only when explicitly invoked; use debug for diagnosis, audit for broad review, and setup for repository guidance.
 ---
 
 # Work
 
-Handle the user's request end to end without asking them to select a mode. Infer the behavior from their language and current context: something weird, broken, or inconsistent uses the debug flow; an idea or desired capability uses capture; a direct change request uses implementation; and issue references use issue execution. For an explicit handoff request, read and follow the bundled [Handoff](../handoff/SKILL.md) skill; for a repository setup, guidance audit, or guidance update, read and follow [Setup](../setup/SKILL.md). Combine compatible behaviors when the request contains more than one.
+Implement the requested software change completely. Read the request, issue, applicable repository guidance, and the affected code before editing. Apply the software decision boundary and coding rules in [the Setup baseline](../setup/assets/default-AGENTS.md).
 
 ## Choose the durable record
 
 Invocation signals that this work should leave an appropriate durable record. Use a LifeOS task for a meaningful life, product, or cross-repository outcome; use a GitHub issue for repository-specific investigation and implementation detail; link them when a high-level outcome has concrete repository work. Do not duplicate issue bodies in LifeOS or create a LifeOS task for every code change. For LifeOS mutations, read and follow the installed `task` skill, including its project-confirmation and write guards. Do not update a feature catalog unless the user explicitly asks for that artifact.
 
-Before creating a GitHub issue, confirm the repository from the current checkout or user input and check for duplicates. Treat one issue as the durable work record and keep it current with the intent or report, impact, expected and actual behavior, environment or revision, evidence, unknowns, decisions, implementation plan, acceptance criteria, progress, result, verification, and limitations as applicable. Preserve the user's observations exactly enough that later investigation does not replace them with invented reproduction steps. Use existing labels and conventions; do not invent repository process.
+Before creating an issue, confirm the repository and check for duplicates. Keep one issue current with the accepted behavior, decisions, progress, result, verification, and limitations. Preserve reported observations without inventing reproduction steps. Use existing labels and conventions.
 
-## Debug flow
+## Execute
 
-1. Clarify and understand the bug, asking only questions that materially block an accurate investigation.
-2. Create or update the detailed GitHub issue.
-3. Reproduce the bug with the smallest credible case and record exact evidence.
-4. Trace the failing path and surrounding system, test competing explanations, and diagnose the root cause or best-supported cause.
-5. Propose the fix at the correct architectural level, considering shared responsibilities, parallel implementations, canonical sources, affected callers, migration, risks, and verification.
-6. If approval is needed, wait for it; once approved, add the approved plan to the issue before implementation.
+1. Confirm the accepted behavior and any recorded product or technical decisions.
+2. Inspect the affected execution path and existing owners.
+3. Implement the complete accepted scope using the repository's architecture and conventions.
+4. Review the changed surface for duplicate behavior, unnecessary indirection, excessive error handling, unnecessary comments, and low-value tests. Do not expand this into a repository audit.
+5. Run proportionate existing checks and record exact evidence and limitations.
 
-## Autonomy
+Make local implementation choices without asking when they preserve specified behavior and existing contracts. If work requires an undecided change to product behavior, a public interface, persisted data, dependencies, security or privacy behavior, deployment, or a system boundary, record the decision needed before proceeding. Do not ask again when the issue or plan already made the decision.
 
-Implement without asking when the cause is understood and the fix is contained, reversible, consistent with the surrounding architecture, and does not require a product decision or material scope expansion. A narrow symptom patch is not preferable merely because it is smaller. Ask before implementing when the best fix introduces a meaningful architectural or product choice, broad migration, destructive action, or material expansion beyond the request. Explicit instructions such as “fix it,” “implement it,” “run it,” or “do not wait for approval” authorize implementation within the stated scope; do not ask again solely because the change is large.
+Close an issue only when its acceptance criteria are satisfied and verification is recorded. Linked issue closure does not automatically complete a higher-level LifeOS task.
 
-## Capture and execution
+## Compose
 
-For ideas, preserve the intended outcome and uncertainty, then create the appropriate LifeOS task, GitHub issue, or linked pair without prematurely expanding it into an implementation backlog. For direct implementation, inspect the relevant system, create or update the issue before substantial work, implement at the right boundary, run proportionate verification, and record the result. For a list of issues, inspect dependencies and overlapping files, then execute independent work in parallel when delegation is available; keep one clear owner and work context per issue. Create a persistent goal only when the user explicitly asks to run the issue list as a goal.
-
-Close an issue only when its acceptance criteria are satisfied and the result and verification are recorded. Closing linked issues does not automatically complete a LifeOS task: judge the higher-level outcome separately. Write back only meaningful decisions, milestones, results, verification, and limitations; routine implementation chatter remains in the issue or agent session.
+- Use `debug` with `work` to diagnose and fix.
+- Use `audit` with `work` to review and remediate confirmed findings.
+- Use `simplify` with `work` to implement, verify, reduce, and verify again.
+- Use [Handoff](../handoff/SKILL.md) only for an explicit handoff request.

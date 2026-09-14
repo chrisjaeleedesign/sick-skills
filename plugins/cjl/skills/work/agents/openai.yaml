@@ -1,6 +1,6 @@
 interface:
   display_name: "CJL: Work"
-  short_description: "Capture, investigate, and execute tracked work"
-  default_prompt: "Use $work to handle this request and maintain the appropriate durable record."
+  short_description: "Implement defined, issue-backed software work"
+  default_prompt: "Use $work to implement this defined software change and maintain its durable record."
 policy:
   allow_implicit_invocation: false

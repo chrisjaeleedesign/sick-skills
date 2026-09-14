@@ -1,0 +1,6 @@
+interface:
+  display_name: "CJL: Debug"
+  short_description: "Diagnose a specific software failure"
+  default_prompt: "Use $debug to diagnose this software failure and report the evidence."
+policy:
+  allow_implicit_invocation: false

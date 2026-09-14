@@ -1,18 +1,31 @@
 # Default AGENTS.md Baseline
 
-Adapt this baseline to the repository. Add a short purpose, concrete sources of truth, ownership boundaries, and verified commands. Remove rules already inherited from a parent `AGENTS.md`.
+Adapt this baseline to the repository. Add its purpose, sources of truth, ownership boundaries, and verified commands. Remove rules inherited from a parent `AGENTS.md`.
 
-## Working Rules
+## Scope
 
-- Read the nearest `AGENTS.md` and the documents it identifies before changing behavior.
-- Identify which module, document, or system owns the behavior before editing it.
-- Preserve unrelated user changes and existing project decisions.
-- Ask only when the answer could materially change the result.
-- Distinguish observed facts, assumptions, proposals, and unknowns. Verify facts against the repository or running system when practical.
-- Search for the existing implementation before adding another one. Reuse or extend the canonical service, component, schema, utility, or configuration when it owns the behavior.
-- Keep one authoritative implementation for behavior that must remain consistent across callers. Remove parallel implementations when a shared owner is the correct boundary.
-- Keep modules cohesive and interfaces explicit. Split code when responsibilities or reasons to change are genuinely different; extract shared code when multiple real callers need the same behavior.
-- Do not create abstractions, packages, configuration layers, or extension points for hypothetical reuse. If duplication is intentional because requirements differ, keep the distinction visible.
+- These rules govern implementation of approved software changes.
+- Make local coding choices that preserve specified behavior and existing contracts.
+- Do not infer changes to product behavior, public interfaces, persisted data, dependencies, security or privacy behavior, deployment, or system boundaries. If the issue or plan has not decided one of these, state the decision needed before changing it.
+
+## Implementation
+
+- Read the nearest `AGENTS.md` and the sources it identifies. Preserve unrelated changes and existing decisions.
+- Identify the code that owns the affected behavior or data before adding another service, component, helper, type, schema, or configuration value.
+- Reuse an implementation when the responsibility and contract are the same. Keep implementations separate when their responsibilities or lifecycles differ.
+- Keep one authoritative implementation for behavior that must remain consistent. Do not abstract code only because several lines look similar.
+- Keep functions, components, and modules focused on one describable job. Split independent responsibilities; do not split code merely to reduce its length.
+- Implement the complete accepted behavior. Do not substitute a smaller feature because it requires less code.
+- Prefer direct code. Do not add wrappers, factories, fallback paths, configuration, or extension points without a current requirement.
+- Catch an error only to recover, return a defined result, add necessary context, or guarantee cleanup. Do not log and rethrow or hide failures behind invented defaults.
+- Comments record non-obvious constraints or reasons. They do not narrate the code.
+
+## Tests
+
+- Add or update a test when important behavior could regress and existing verification does not cover it.
+- Prioritize public contracts, reproduced bugs, state transitions, persistence, permissions, security, money, concurrency, and destructive operations.
+- Do not test static values, trivial forwarding, framework behavior, type-system guarantees, or private implementation details.
+- Prefer a few behavior-level tests using existing test infrastructure. Test code must remain clear and maintainable.
 
 ## Communication
 
@@ -27,6 +40,6 @@ Adapt this baseline to the repository. Add a short purpose, concrete sources of 
 
 ## Verification
 
-- Use the repository's existing formatting, test, build, and validation commands.
-- Check the smallest credible surface that proves the change, then broaden verification in proportion to risk.
+- Use existing formatting, test, build, and validation commands.
+- Start with the smallest credible check. Broaden when shared contracts, persistence, security, concurrency, build configuration, or deployment are affected.
 - Do not claim runtime, deployment, device, or integration success from a narrower check. State what remains unverified.

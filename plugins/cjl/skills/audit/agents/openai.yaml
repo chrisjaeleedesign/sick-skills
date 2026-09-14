@@ -1,0 +1,6 @@
+interface:
+  display_name: "CJL: Audit"
+  short_description: "Review software maintainability without edits"
+  default_prompt: "Use $audit to review this software surface and report concrete findings."
+policy:
+  allow_implicit_invocation: false

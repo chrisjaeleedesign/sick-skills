@@ -1,15 +1,15 @@
 {
   "name": "cjl",
-  "version": "0.1.0+codex.20260913171740",
-  "description": "Standardize how Chris's agents capture, investigate, execute, and hand off work.",
+  "version": "0.1.0+codex.20260914193507",
+  "description": "Implement, debug, audit, simplify, set up, and hand off Chris's software work.",
   "author": {
     "name": "Chris Lee"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "CJL",
-    "shortDescription": "Consistent agent work, setup, and handoffs",
-    "longDescription": "CJL gives agents a consistent workflow for choosing the right record, investigating problems, executing work, maintaining GitHub issues, applying repository standards, and packaging topic-scoped handoffs.",
+    "shortDescription": "Composable software work and review skills",
+    "longDescription": "CJL provides explicit, composable skills for implementation, debugging, maintainability audits, behavior-preserving simplification, repository guidance, and topic-scoped handoffs.",
     "developerName": "Chris Lee",
     "category": "Productivity",
     "capabilities": [
