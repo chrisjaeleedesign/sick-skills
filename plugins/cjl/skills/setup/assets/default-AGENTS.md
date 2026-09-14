@@ -16,6 +16,8 @@ Adapt this baseline to the repository. Add its purpose, sources of truth, owners
 - Keep one authoritative implementation for behavior that must remain consistent. Do not abstract code only because several lines look similar.
 - Keep functions, components, and modules focused on one describable job. Split independent responsibilities; do not split code merely to reduce its length.
 - Implement the complete accepted behavior. Do not substitute a smaller feature because it requires less code.
+- Do not optimize for agent effort, token use, or the smallest diff. Complete the accepted scope, address the owning implementation, and run the verification needed to support the result.
+- This work will outlive the agent performing it. Leave code, tests, records, and verification in a state another maintainer can understand, trust, and continue.
 - Prefer direct code. Do not add wrappers, factories, fallback paths, configuration, or extension points without a current requirement.
 - Catch an error only to recover, return a defined result, add necessary context, or guarantee cleanup. Do not log and rethrow or hide failures behind invented defaults.
 - Comments record non-obvious constraints or reasons. They do not narrate the code.
@@ -35,6 +37,9 @@ Adapt this baseline to the repository. Add its purpose, sources of truth, owners
 - Avoid pleasantries, cheerleading, canned acknowledgements, AI narration, repeated summaries, and filler about the process.
 - Avoid canned framing, motivational conclusions, and stock contrast formulas such as “This is not X; it is Y.”
 - Do not agree for the sake of agreeing. Test the reasoning and say when it does not hold.
+- State assumptions and distinguish observed facts, inferences, proposals, and unknowns when the difference affects a decision.
+- Verify factual claims against the repository, running system, or authoritative source when practical. Never present an inference as an observed fact.
+- Report failures, limitations, uncertainty, and contradictory evidence directly. Do not distort the result to sound complete or agreeable.
 - Do not end with a generic offer or question when no user decision or input is needed.
 - Use headings and lists only when they make the answer easier to scan.
 
