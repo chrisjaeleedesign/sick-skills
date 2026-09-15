@@ -373,6 +373,11 @@ interface BuiltQuery {
   bindings: unknown[];
 }
 
+export function toFtsQuery(input: string): string | undefined {
+  const terms = input.match(/[\p{L}\p{N}_]+/gu);
+  return terms?.map((term) => `"${term}"`).join(" AND ");
+}
+
 /**
  * Builds a SELECT query with dynamic WHERE, JOIN, ORDER BY, LIMIT and OFFSET
  * clauses. Used by domain modules (db-entries).
@@ -393,9 +398,11 @@ export function buildQuery(
   let orderBy = options?.defaultOrder ?? `${baseTable}.created_at DESC`;
 
   if (params.search) {
+    const search = toFtsQuery(params.search);
+    if (!search) return { sql: `SELECT ${baseTable}.* FROM ${baseTable} WHERE 0`, bindings: [] };
     joinClause = `JOIN ${ftsTable} ON ${ftsTable}.rowid = ${baseTable}.rowid`;
     conditions.push(`${ftsTable} MATCH ?`);
-    bindings.push(params.search);
+    bindings.push(search);
     orderBy = "rank";
   }
 

@@ -1,5 +1,5 @@
 import * as sqliteVec from "sqlite-vec";
-import { getDb } from "./db";
+import { getDb, toFtsQuery } from "./db";
 import { EMBEDDING_DIMS } from "./embeddings";
 
 // ---------------------------------------------------------------------------
@@ -100,14 +100,15 @@ export function hybridSearch(
   const scoreMap = new Map<string, { thought_id: string; revision_id: string; score: number }>();
 
   // FTS search on revisions
-  const ftsRows = db.prepare(`
+  const ftsQuery = toFtsQuery(text);
+  const ftsRows = ftsQuery ? db.prepare(`
     SELECT r.id AS revision_id, r.thought_id
     FROM revisions r
     JOIN revisions_fts ON revisions_fts.rowid = r.rowid
     WHERE revisions_fts MATCH ?
     ORDER BY rank
     LIMIT ?
-  `).all(text, limit * 2) as { revision_id: string; thought_id: string }[];
+  `).all(ftsQuery, limit * 2) as { revision_id: string; thought_id: string }[] : [];
 
   for (let i = 0; i < ftsRows.length; i++) {
     const row = ftsRows[i];

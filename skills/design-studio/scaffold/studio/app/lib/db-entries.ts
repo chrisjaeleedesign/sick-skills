@@ -1,4 +1,4 @@
-import { getDb, buildQuery } from "./db";
+import { getDb, buildQuery, toFtsQuery } from "./db";
 import { genId, now } from "./utils";
 import type {
   EntryKind, SourceType, Importance, RelationType,
@@ -234,9 +234,11 @@ export function queryEntries(params: EntryQueryParams = {}, opts?: { withRevisio
   const searchConditions: string[] = [];
   const searchBindings: unknown[] = [];
   if (params.search) {
+    const search = toFtsQuery(params.search);
+    if (!search) return [];
     searchJoin = `JOIN revisions ON revisions.thought_id = entries.id JOIN revisions_fts ON revisions_fts.rowid = revisions.rowid`;
     searchConditions.push("revisions_fts MATCH ?");
-    searchBindings.push(params.search);
+    searchBindings.push(search);
   }
 
   const { sql: baseQuery, bindings } = buildQuery(

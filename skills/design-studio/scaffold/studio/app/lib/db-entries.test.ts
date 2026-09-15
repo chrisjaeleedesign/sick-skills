@@ -205,6 +205,13 @@ describe("queryEntries", () => {
     expect(results[0].kind).toBe("observation");
   });
 
+  it("treats punctuation in search text as text, not FTS syntax", () => {
+    createEntry({ kind: "observation", body: "Reduce the visual weight of secondary controls." });
+
+    expect(queryEntries({ search: "visual weight." })).toHaveLength(1);
+    expect(queryEntries({ search: "." })).toEqual([]);
+  });
+
   it("supports limit and offset", () => {
     for (let i = 0; i < 5; i++) {
       createEntry({ kind: "observation", body: `entry ${i}` });
