@@ -86,5 +86,17 @@
   {
     "query": "I'm not sure I like these designs. can we explore?",
     "should_trigger": true
+  },
+  {
+    "query": "I annotated the current prototype in Codex. Capture that feedback and make the next iteration.",
+    "should_trigger": true
+  },
+  {
+    "query": "This is the version I want. Turn it into an implementation handoff for the app team.",
+    "should_trigger": true
+  },
+  {
+    "query": "Update the installed design studio scaffold but preserve all of my prototypes.",
+    "should_trigger": false
   }
 ]

@@ -8,9 +8,10 @@
  * at exact device dimensions for screenshots.
  */
 import { useState, useEffect, useRef, useCallback } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, MessageSquare, X } from "lucide-react";
 import { Agentation } from "agentation";
 import { DEVICE_PRESETS, DEVICE_ICONS, type DevicePreset } from "../app/lib/constants";
+import { PrototypeFeed } from "../app/components/prototype-feed";
 
 function useProjectSuffix(): string {
   const project = new URLSearchParams(window.location.search).get("project");
@@ -29,6 +30,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
 
   const slugMatch = window.location.pathname.match(/\/prototypes\/([^/]+)\/v(\d+)/);
   const familySlug = slugMatch?.[1];
+  const routeVersion = slugMatch ? Number(slugMatch[2]) : undefined;
 
   useEffect(() => {
     if (!slugMatch) return;
@@ -63,6 +65,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
     setCaptureMode(device && DEVICE_PRESETS[device] ? device : "desktop");
   }, []);
   const [preset, setPreset] = useState<DevicePreset>("desktop");
+  const [feedOpen, setFeedOpen] = useState(false);
   const [scale, setScale] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -74,7 +77,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
     const pad = 48;
     const s = Math.min((el.clientWidth - pad) / width, (el.clientHeight - pad) / height, 1);
     setScale(s);
-  }, [width, height]);
+  }, [width, height, feedOpen]);
 
   useEffect(() => {
     recalcScale();
@@ -99,7 +102,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex flex-col bg-zinc-100" style={{ height: "100vh" }}>
+    <div className="flex flex-col bg-zinc-100" style={{ height: "100vh", paddingRight: feedOpen ? 320 : 0 }}>
       {/* Toolbar */}
       <div className="flex items-center gap-3 border-b border-border bg-surface-0 px-4 py-2">
         <a
@@ -171,6 +174,12 @@ export default function Frame({ children }: { children: React.ReactNode }) {
           })}
         </div>
         <div className="flex-1" />
+        <button
+          onClick={() => setFeedOpen((open) => !open)}
+          className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] transition-colors ${feedOpen ? "bg-surface-2 text-text-primary" : "text-text-tertiary hover:bg-surface-2/50 hover:text-text-secondary"}`}
+        >
+          {feedOpen ? <X className="h-3.5 w-3.5" /> : <MessageSquare className="h-3.5 w-3.5" />} Feed
+        </button>
         <span className="text-[10px] text-text-tertiary font-mono">
           {width}×{height} @ {Math.round(scale * 100)}%
         </span>
@@ -202,6 +211,16 @@ export default function Frame({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </div>
+      {feedOpen && familySlug && (
+        <div className="fixed bottom-0 right-0 top-[41px] z-40">
+          <PrototypeFeed
+            families={[{ slug: familySlug, name: familyInfo?.name ?? familySlug }]}
+            project={familyInfo?.project ?? new URLSearchParams(window.location.search).get("project") ?? "default"}
+            version={familyInfo?.version ?? routeVersion}
+            onClose={() => setFeedOpen(false)}
+          />
+        </div>
+      )}
       <Agentation endpoint="http://localhost:4747" />
     </div>
   );

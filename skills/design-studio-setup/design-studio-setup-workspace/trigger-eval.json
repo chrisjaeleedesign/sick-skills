@@ -1,0 +1,22 @@
+[
+  {
+    "query": "Set up the design studio in this repository.",
+    "should_trigger": true
+  },
+  {
+    "query": "Update the installed design studio without losing my prototypes or feedback.",
+    "should_trigger": true
+  },
+  {
+    "query": "Push these studio infrastructure improvements back to the reusable scaffold.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make another version of the current dashboard prototype.",
+    "should_trigger": false
+  },
+  {
+    "query": "I left feedback on the current prototype in Codex.",
+    "should_trigger": false
+  }
+]

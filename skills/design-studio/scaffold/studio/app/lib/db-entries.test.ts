@@ -69,6 +69,27 @@ describe("createEntry / getEntry", () => {
     expect(found!.kind).toBe("question");
   });
 
+  it("preserves prototype feed linkage metadata", () => {
+    const source_meta = {
+      feed_type: "feedback",
+      source: "codex",
+      prototype: { family: "workspace-shell", version: 3 },
+    };
+    const { entry } = createEntry({
+      kind: "observation",
+      body: "Reduce the navigation density.",
+      family: "workspace-shell",
+      project: "viewer",
+      source_meta,
+    });
+
+    expect(getEntry(entry.id)).toMatchObject({
+      family: "workspace-shell",
+      project: "viewer",
+      source_meta,
+    });
+  });
+
   it("returns undefined for non-existent entry", () => {
     expect(getEntry("th-nonexistent")).toBeUndefined();
   });

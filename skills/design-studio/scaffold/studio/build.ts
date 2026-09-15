@@ -67,6 +67,7 @@ createRoot(document.getElementById("root")!).render(<Frame><Page /></Frame>);
       `@import "tailwindcss" source(none);`,
       `@source ${JSON.stringify(srcDir)};`,
       `@source ${JSON.stringify(path.join(SHIM_DIR, "frame.tsx"))};`,
+      `@source ${JSON.stringify(path.join(STUDIO_ROOT, "app", "components", "prototype-feed.tsx"))};`,
       `@import "./app/theme.css";`,
     ].join("\n");
     const cssInputPath = path.join(STUDIO_ROOT, `.tw-input-${family}-v${version}.css`);
