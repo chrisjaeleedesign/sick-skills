@@ -2,6 +2,8 @@
 
 The feed is a chronological view over the existing entries API. The manifest remains the source of current prototype state.
 
+In the gallery, an unfiltered feed shows all project activity. Selecting prototypes filters that feed. Only a feed scoped to exactly one prototype accepts new feedback.
+
 ## Capture
 
 Capture feedback when the user annotates a prototype through Codex, leaves an Agentation annotation, explicitly saves a reference, accepts a decision, or requests an iteration.

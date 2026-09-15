@@ -19,7 +19,7 @@ Use the Studio for the primary loop: **prototype → feedback → iteration → 
 - **Create, iterate, or compare:** read [references/prototype.md](references/prototype.md).
 - **Feedback, annotation, reference, or decision:** read [references/feed.md](references/feed.md).
 - **Select, promote, hand off, or build an approved design:** read [references/handoff.md](references/handoff.md).
-- **Run, inspect status, archive, browse the Bank, or use the feature map:** read [references/operations.md](references/operations.md).
+- **Run, inspect status, or archive:** read [references/operations.md](references/operations.md).
 
 Combine references when the request spans actions. An iteration with annotations uses both prototype and feed guidance. A selected design uses prototype context and handoff guidance.
 

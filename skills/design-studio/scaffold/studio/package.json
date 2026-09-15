@@ -14,8 +14,8 @@
     "sync:pull": "bash scripts/sync-studio.sh pull",
     "sync:push:apply": "bash scripts/sync-studio.sh push --apply",
     "sync:pull:apply": "bash scripts/sync-studio.sh pull --apply",
-    "migrate": "bun run scripts/migrate.ts",
-    "migrate:status": "bun run scripts/migrate.ts --status"
+    "migrate": "bun build scripts/migrate.ts --target=node --format=esm --external better-sqlite3 --external sqlite-vec --outfile dist/migrate.mjs && node dist/migrate.mjs",
+    "migrate:status": "bun run migrate --status"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

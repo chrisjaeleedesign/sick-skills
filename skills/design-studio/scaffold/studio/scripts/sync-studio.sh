@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ---------------------------------------------------------------------------
-# sync-studio.sh — bidirectional sync between .design/studio/ and scaffold
+# sync-studio.sh — bidirectional sync between .agents/design/studio/ and scaffold
 #
 # Usage:
 #   sync-studio.sh push [--apply] [--no-backup] [--scaffold-path PATH]
@@ -200,7 +200,7 @@ if [[ "$APPLY" == "true" ]]; then
     cd "$STUDIO_PATH" && bun install --silent 2>/dev/null || bun install
     echo ""
     echo "Running migrations..."
-    cd "$STUDIO_PATH" && bun run scripts/migrate.ts 2>/dev/null || echo "(no migrations to run)"
+    cd "$STUDIO_PATH" && bun run migrate
   fi
 
   # Post-push: remind to commit

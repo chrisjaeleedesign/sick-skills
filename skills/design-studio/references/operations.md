@@ -14,7 +14,3 @@ Read the selected project through `GET /api/manifest?project=<project>` or its c
 ## Archive
 
 Set the selected family's `archived` field through the project-scoped manifest API and remove its slug from section `items`. If it was current, select the newest non-archived family or set current to null. Do not delete prototype files.
-
-## Bank and feature map
-
-The feed is the default prototype context. Keep `/bank` available for search, boards, and older entries. Keep `/features` available for explicit feature-mapping requests. Neither is required for ordinary prototype iteration.

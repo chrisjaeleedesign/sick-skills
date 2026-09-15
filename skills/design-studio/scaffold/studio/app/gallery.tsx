@@ -29,6 +29,7 @@ import {
   ChevronDown,
   Image,
   ImageOff,
+  MessageSquare,
   Filter,
   GripVertical,
   X,
@@ -119,6 +120,7 @@ export function Gallery({ manifest, project = "default" }: { manifest: Manifest;
   const [families, setFamilies] = useState<Record<string, Family>>(manifest.families);
   const [mounted, setMounted] = useState(false);
   const [showThumbnails, setShowThumbnails] = useState(manifest.settings.showThumbnails);
+  const [feedOpen, setFeedOpen] = useState(true);
   const [filterOpen, setFilterOpen] = useState(false);
   const [visibleSections, setVisibleSections] = useState<Set<string>>(
     () => new Set(manifest.sections.map((s) => s.id))
@@ -334,7 +336,7 @@ export function Gallery({ manifest, project = "default" }: { manifest: Manifest;
 
   const selectedFamilies = Array.from(selectedSlugs).map((s) => families[s]).filter(Boolean);
   const isEmpty = Object.keys(families).length === 0 || Object.values(families).every((f) => f.archived);
-  const sidebarOpen = selectedSlugs.size > 0;
+  const sidebarOpen = feedOpen;
 
   if (!mounted) return <main className="mx-auto max-w-6xl px-6 py-10" />;
 
@@ -367,6 +369,9 @@ export function Gallery({ manifest, project = "default" }: { manifest: Manifest;
       </div>
       <button onClick={() => save({ settings: { showThumbnails: !showThumbnails } })} className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs text-text-secondary hover:bg-surface-2">
         {showThumbnails ? <Image className="h-3.5 w-3.5" /> : <ImageOff className="h-3.5 w-3.5" />} Thumbnails
+      </button>
+      <button onClick={() => setFeedOpen((open) => !open)} className={`flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs transition-colors ${feedOpen ? "border-primary/30 bg-primary/5 text-primary" : "border-border text-text-secondary hover:bg-surface-2"}`}>
+        <MessageSquare className="h-3.5 w-3.5" /> Feed
       </button>
       {selectedSlugs.size > 0 && (
         <div className="flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/5 px-3 py-1.5">
@@ -528,7 +533,7 @@ export function Gallery({ manifest, project = "default" }: { manifest: Manifest;
       )}
 
       {sidebarOpen && (
-        <GallerySidebar selectedFamilies={selectedFamilies} onClose={clearSelection} />
+        <GallerySidebar selectedFamilies={selectedFamilies} onClose={() => setFeedOpen(false)} />
       )}
     </main>
   );

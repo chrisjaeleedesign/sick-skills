@@ -31,6 +31,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
   const slugMatch = window.location.pathname.match(/\/prototypes\/([^/]+)\/v(\d+)/);
   const familySlug = slugMatch?.[1];
   const routeVersion = slugMatch ? Number(slugMatch[2]) : undefined;
+  const previewMode = new URLSearchParams(window.location.search).get("preview") === "true";
 
   useEffect(() => {
     if (!slugMatch) return;
@@ -67,6 +68,7 @@ export default function Frame({ children }: { children: React.ReactNode }) {
   const [preset, setPreset] = useState<DevicePreset>("desktop");
   const [feedOpen, setFeedOpen] = useState(false);
   const [scale, setScale] = useState(1);
+  const [previewScale, setPreviewScale] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { width, height } = DEVICE_PRESETS[preset];
@@ -85,6 +87,14 @@ export default function Frame({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("resize", recalcScale);
   }, [recalcScale]);
 
+  useEffect(() => {
+    if (!previewMode) return;
+    const recalc = () => setPreviewScale(Math.min(window.innerWidth / 1440, window.innerHeight / 900));
+    recalc();
+    window.addEventListener("resize", recalc);
+    return () => window.removeEventListener("resize", recalc);
+  }, [previewMode]);
+
   if (captureMode) {
     const cap = DEVICE_PRESETS[captureMode];
     return (
@@ -97,6 +107,25 @@ export default function Frame({ children }: { children: React.ReactNode }) {
         className="overflow-hidden"
       >
         {children}
+      </div>
+    );
+  }
+
+  if (previewMode) {
+    return (
+      <div className="h-screen w-screen overflow-hidden bg-background">
+        <div
+          style={{
+            width: 1440,
+            height: 900,
+            transform: `scale(${previewScale})`,
+            transformOrigin: "top left",
+            "--container-width": "1440px",
+            "--container-height": "900px",
+          } as React.CSSProperties}
+        >
+          {children}
+        </div>
       </div>
     );
   }

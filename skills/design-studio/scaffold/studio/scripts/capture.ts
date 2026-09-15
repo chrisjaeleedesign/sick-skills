@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { join } from "path";
+import { mkdirSync } from "fs";
 import { DEVICE_PRESETS, type DevicePreset } from "../app/lib/constants";
 import { getDb } from "../app/lib/db";
 import { createEntry, addAttachment } from "../app/lib/db-entries";
@@ -25,8 +26,9 @@ if (!family) {
 
 const preset = DEVICE_PRESETS[device] ?? DEVICE_PRESETS.desktop;
 const suffix = device === "desktop" ? "" : `-${device}`;
-const screenshotPath = `references/${family}-v${version}${suffix}.png`;
+const screenshotPath = `references/${project}/${family}-v${version}${suffix}.png`;
 const outPath = join(process.cwd(), `../${screenshotPath}`);
+mkdirSync(join(process.cwd(), "..", "references", project), { recursive: true });
 
 // Capture screenshot
 const browser = await chromium.launch();

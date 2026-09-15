@@ -4,15 +4,13 @@
  */
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Moon, Sun, ListChecks, LayoutGrid } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { Agentation } from "agentation";
 import { useProjectQuery } from "@/app/lib/hooks";
 import { ProjectPicker } from "@/app/components/project-picker";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const [dark, setDark] = useState(false);
-  const router = useRouter();
   const { suffix: projectSuffix } = useProjectQuery();
 
   useEffect(() => {
@@ -24,18 +22,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
-
-  useEffect(() => {
-    function handleKey(e: KeyboardEvent) {
-      if (e.key === "t" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        router.push(`/bank${projectSuffix}`);
-      }
-    }
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectSuffix]);
 
   return (
     <>
@@ -49,21 +35,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div id="header-toolbar" className="flex flex-1 items-center justify-end gap-2">
           <ProjectPicker />
         </div>
-        <Link
-          href={`/bank${projectSuffix}`}
-          className="flex h-8 items-center gap-1.5 rounded-md px-2.5 hover:bg-surface-2 transition-colors"
-          title="Bank (⌘T)"
-        >
-          <LayoutGrid className="h-4 w-4 text-text-secondary" />
-          <span className="text-xs text-text-secondary">Bank</span>
-        </Link>
-        <Link
-          href={`/features${projectSuffix}`}
-          className="flex h-8 items-center gap-1.5 rounded-md px-2.5 hover:bg-surface-2 transition-colors"
-        >
-          <ListChecks className="h-4 w-4 text-text-secondary" />
-          <span className="text-xs text-text-secondary">Features</span>
-        </Link>
         <button
           onClick={() => setDark(!dark)}
           className="flex h-8 w-8 items-center justify-center rounded-md hover:bg-surface-2 transition-colors"

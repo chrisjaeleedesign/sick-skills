@@ -39,10 +39,13 @@ export function FamilyCard({
   onSelect?: (slug: string, e: React.MouseEvent) => void;
 }) {
   const latest = family.versions[family.versions.length - 1];
-  const { suffix } = useProjectQuery();
+  const { project, suffix } = useProjectQuery();
   const [thumbExpanded, setThumbExpanded] = useState(true);
   const [thumbError, setThumbError] = useState(false);
-  useEffect(() => setThumbError(false), [family.slug]);
+  useEffect(() => setThumbError(false), [project, family.slug, latest.number]);
+  const prototypeUrl = `/prototypes/${encodeURIComponent(family.slug)}/v${latest.number}${suffix}`;
+  const previewUrl = `${prototypeUrl}${suffix ? "&" : "?"}preview=true`;
+  const screenshotUrl = `/api/screenshot/${encodeURIComponent(project ?? "default")}/${encodeURIComponent(family.slug)}/${latest.number}`;
 
   return (
     <div
@@ -120,7 +123,7 @@ export function FamilyCard({
       </Link>
 
       {/* Thumbnail */}
-      {showThumbnail && !thumbError && (
+      {showThumbnail && (
         <div className="mt-2">
           <div className="flex justify-end">
             <button
@@ -139,14 +142,24 @@ export function FamilyCard({
             </button>
           </div>
           {thumbExpanded && (
-            <Link href={`/prototypes/${family.slug}/v${latest.number}${suffix}`}>
-              <img
-                src={`/api/screenshot/${family.slug}/${latest.number}`}
-                alt={family.name}
-                loading="lazy"
-                className="mt-1 w-full rounded border border-border hover:opacity-90 transition-opacity"
-                onError={() => setThumbError(true)}
-              />
+            <Link href={prototypeUrl}>
+              {thumbError ? (
+                <iframe
+                  src={previewUrl}
+                  title={`${family.name} live preview`}
+                  loading="lazy"
+                  tabIndex={-1}
+                  className="pointer-events-none mt-1 aspect-[8/5] w-full rounded border border-border bg-surface-1"
+                />
+              ) : (
+                <img
+                  src={screenshotUrl}
+                  alt={family.name}
+                  loading="lazy"
+                  className="mt-1 w-full rounded border border-border hover:opacity-90 transition-opacity"
+                  onError={() => setThumbError(true)}
+                />
+              )}
             </Link>
           )}
         </div>

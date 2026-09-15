@@ -40,16 +40,13 @@ export function PrototypeFeed({ families, project, version, onClose, fixed = fal
   const familyKey = useMemo(() => families.map((family) => family.slug).join(","), [families]);
 
   const load = useCallback(async () => {
-    if (families.length === 0) {
-      setEntries([]);
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     try {
-      const results = await Promise.all(families.map((family) =>
-        apiFetch<FeedEntry[]>(`/api/entries?family=${encodeURIComponent(family.slug)}&project=${encodeURIComponent(project)}&limit=100`),
-      ));
+      const results = families.length === 0
+        ? [await apiFetch<FeedEntry[]>(`/api/entries?project=${encodeURIComponent(project)}&limit=100`)]
+        : await Promise.all(families.map((family) =>
+          apiFetch<FeedEntry[]>(`/api/entries?family=${encodeURIComponent(family.slug)}&project=${encodeURIComponent(project)}&limit=100`),
+        ));
       const seen = new Set<string>();
       setEntries(results.flat()
         .filter((entry) => {
@@ -100,7 +97,7 @@ export function PrototypeFeed({ families, project, version, onClose, fixed = fal
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-medium text-text-primary">Design feed</h2>
-          <p className="truncate text-[11px] text-text-tertiary">{families.map((family) => family.name).join(", ")}{version ? ` · v${version}` : ""}</p>
+          <p className="truncate text-[11px] text-text-tertiary">{families.length > 0 ? families.map((family) => family.name).join(", ") : "All activity"}{version ? ` · v${version}` : ""}</p>
         </div>
         {onClose && <button onClick={onClose} className="rounded p-1 text-text-tertiary hover:bg-surface-2 hover:text-text-secondary" aria-label="Close design feed"><X className="h-4 w-4" /></button>}
       </div>
@@ -118,10 +115,12 @@ export function PrototypeFeed({ families, project, version, onClose, fixed = fal
             </article>;
           })}
       </div>
-      <form onSubmit={addNote} className="flex gap-2 border-t border-border py-3 pl-4 pr-16">
-        <input value={value} onChange={(event) => setValue(event.target.value)} placeholder="Add feedback…" className="min-w-0 flex-1 rounded border border-border bg-surface-2 px-2.5 py-1.5 text-xs text-text-primary outline-none placeholder:text-text-tertiary focus:ring-1 focus:ring-primary" />
-        <button type="submit" disabled={!value.trim() || submitting} className="rounded bg-primary px-2.5 py-1.5 text-white disabled:opacity-40" aria-label="Add feedback">{submitting ? <Loader2 className="h-3 w-3 animate-spin" /> : <Plus className="h-3 w-3" />}</button>
-      </form>
+      {families.length === 1 && (
+        <form onSubmit={addNote} className="flex gap-2 border-t border-border py-3 pl-4 pr-16">
+          <input value={value} onChange={(event) => setValue(event.target.value)} placeholder="Add feedback…" className="min-w-0 flex-1 rounded border border-border bg-surface-2 px-2.5 py-1.5 text-xs text-text-primary outline-none placeholder:text-text-tertiary focus:ring-1 focus:ring-primary" />
+          <button type="submit" disabled={!value.trim() || submitting} className="rounded bg-primary px-2.5 py-1.5 text-white disabled:opacity-40" aria-label="Add feedback">{submitting ? <Loader2 className="h-3 w-3 animate-spin" /> : <Plus className="h-3 w-3" />}</button>
+        </form>
+      )}
     </aside>
   );
 }

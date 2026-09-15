@@ -510,8 +510,14 @@ async function savedFiltersPost(request: Request): Promise<Response> {
 // /api/screenshot + /api/media
 // ---------------------------------------------------------------------------
 
-function screenshotGet(family: string, version: string): Response {
-  const filePath = path.join(DESIGN_ROOT, "references", `${family}-v${version}.png`);
+function screenshotGet(project: string, family: string, version: string): Response {
+  const root = path.resolve(DESIGN_ROOT, "references");
+  const scoped = path.resolve(root, project, `${family}-v${version}.png`);
+  const legacy = path.resolve(root, `${family}-v${version}.png`);
+  if (![scoped, legacy].every((candidate) => candidate.startsWith(root + path.sep))) {
+    return json({ error: "Forbidden" }, { status: 403 });
+  }
+  const filePath = existsSync(scoped) ? scoped : legacy;
   if (!existsSync(filePath)) return new Response(null, { status: 404 });
   return new Response(readFileSync(filePath), {
     headers: { "Content-Type": "image/png", "Cache-Control": "no-cache" },
@@ -608,7 +614,8 @@ const routes: Array<[string, RegExp, Handler]> = [
   ["POST", /^\/api\/features$/,                        (req) => featuresPost(req)],
   ["GET",  /^\/api\/saved-filters$/,                   (req) => savedFiltersGet(req)],
   ["POST", /^\/api\/saved-filters$/,                   (req) => savedFiltersPost(req)],
-  ["GET",  /^\/api\/screenshot\/([^/]+)\/([^/]+)$/,    (_req, m) => screenshotGet(decodeURIComponent(m[1]), decodeURIComponent(m[2]))],
+  ["GET",  /^\/api\/screenshot\/([^/]+)\/([^/]+)\/([^/]+)$/, (_req, m) => screenshotGet(decodeURIComponent(m[1]), decodeURIComponent(m[2]), decodeURIComponent(m[3]))],
+  ["GET",  /^\/api\/screenshot\/([^/]+)\/([^/]+)$/,    (_req, m) => screenshotGet("default", decodeURIComponent(m[1]), decodeURIComponent(m[2]))],
   ["GET",  /^\/api\/media\/(.+)$/,                     (_req, m) => mediaGet(m[1].split("/").map(decodeURIComponent))],
   ["GET",  /^\/prototypes\/([^/]+)\/v(\d+)$/,          (_req, m) => prototypeGet(m[1], m[2])],
   ["GET",  /^\/prototypes\/([^/]+)\/v(\d+)\/(.+)$/,    (_req, m) => prototypeGet(m[1], m[2], m[3])],
