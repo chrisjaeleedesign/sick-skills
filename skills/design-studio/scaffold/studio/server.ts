@@ -315,6 +315,21 @@ function inProject(entry: Entry, project: string): boolean {
   return entry.project === project;
 }
 
+function hydrateSearchResults(
+  results: { thought_id: string; score: number }[],
+  project: string,
+  excludeEntryId?: string,
+): (Entry & { score: number })[] {
+  return results
+    .filter((result) => result.thought_id !== excludeEntryId)
+    .map((result) => {
+      const entry = getEntry(result.thought_id);
+      return entry ? { ...entry, score: result.score } : null;
+    })
+    .filter((entry): entry is Entry & { score: number } => entry != null)
+    .filter((entry) => inProject(entry, project));
+}
+
 async function entriesSearchGet(request: Request): Promise<Response> {
   const { searchParams } = new URL(request.url);
   const query = searchParams.get("q");
@@ -334,17 +349,7 @@ async function entriesSearchGet(request: Request): Promise<Response> {
       return json(queryEntries({ search: keywords, limit, project: projectFilter }));
     }
 
-    const results = hybridSearch(latestBody, queryVector, limit);
-    const entries = results
-      .filter((r) => r.thought_id !== similarTo)
-      .map((r) => {
-        const entry = getEntry(r.thought_id);
-        return entry ? { ...entry, score: r.score } : null;
-      })
-      .filter((t): t is Entry & { score: number } => t != null)
-      .filter((t) => inProject(t, project));
-
-    return json(entries);
+    return json(hydrateSearchResults(hybridSearch(latestBody, queryVector, limit), project, similarTo));
   }
 
   if (!query) {
@@ -356,16 +361,7 @@ async function entriesSearchGet(request: Request): Promise<Response> {
     return json(queryEntries({ search: query, limit, project: projectFilter }));
   }
 
-  const results = hybridSearch(query, queryVector, limit);
-  const entries = results
-    .map((r) => {
-      const entry = getEntry(r.thought_id);
-      return entry ? { ...entry, score: r.score } : null;
-    })
-    .filter((t): t is Entry & { score: number } => t != null)
-    .filter((t) => inProject(t, project));
-
-  return json(entries);
+  return json(hydrateSearchResults(hybridSearch(query, queryVector, limit), project));
 }
 
 function entriesMetaGet(): Response {

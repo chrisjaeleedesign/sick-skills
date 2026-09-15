@@ -6,7 +6,7 @@ import { COLOR_PALETTE } from "@/app/lib/types";
 import type { Entry, Revision } from "@/app/lib/types";
 import type { Family } from "@/app/lib/manifest";
 import { KindBadge, ImportanceBadge } from "@/app/components/badges";
-import { apiFetch } from "@/app/lib/api";
+import { apiFetch, apiPost } from "@/app/lib/api";
 import { useProjectQuery } from "@/app/lib/hooks";
 
 // ---------------------------------------------------------------------------
@@ -89,20 +89,16 @@ function QuickAdd({ familySlugs, project, onAdded }: { familySlugs: string[]; pr
     setSubmitting(true);
     try {
       const url = project ? `/api/entries?project=${encodeURIComponent(project)}` : "/api/entries";
-      await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "create-entry",
-          entry: {
-            kind: "observation",
-            body,
-            family: familySlugs[0],
-            tags: [],
-            source: "gallery-sidebar",
-            ...(project ? { project } : {}),
-          },
-        }),
+      await apiPost(url, {
+        action: "create-entry",
+        entry: {
+          kind: "observation",
+          body,
+          family: familySlugs[0],
+          tags: [],
+          source: "gallery-sidebar",
+          ...(project ? { project } : {}),
+        },
       });
       setValue("");
       onAdded();

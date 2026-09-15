@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { usePathname, useSearchParams, ParamsContext } from "next/navigation";
 import type { Manifest } from "@/app/lib/manifest";
 import type { Feature, FeatureConnection } from "@/app/lib/types";
+import { apiFetch } from "@/app/lib/api";
 import { Gallery } from "@/app/gallery";
 import { Features } from "@/app/features/features";
 import BankLayout from "@/app/bank/layout";
@@ -21,12 +22,10 @@ function GalleryRoute() {
   useEffect(() => {
     let live = true;
     (async () => {
-      const projects: string[] = await (await fetch("/api/manifest/projects")).json();
+      const projects = await apiFetch<string[]>("/api/manifest/projects");
       const project =
         projectParam && projects.includes(projectParam) ? projectParam : projects[0] || "default";
-      const manifest = await (
-        await fetch(`/api/manifest?project=${encodeURIComponent(project)}`)
-      ).json();
+      const manifest = await apiFetch<Manifest>(`/api/manifest?project=${encodeURIComponent(project)}`);
       if (live) setData({ manifest, project });
     })();
     return () => {
@@ -48,8 +47,9 @@ function FeaturesRoute() {
 
   useEffect(() => {
     let live = true;
-    fetch(`/api/features?project=${encodeURIComponent(project)}`)
-      .then((r) => r.json())
+    apiFetch<{ features: Feature[]; connections: FeatureConnection[]; areas: string[] }>(
+      `/api/features?project=${encodeURIComponent(project)}`,
+    )
       .then((d) => live && setData(d));
     return () => {
       live = false;

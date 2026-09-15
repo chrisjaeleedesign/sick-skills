@@ -6,6 +6,8 @@ import { Plus, Loader2 } from "lucide-react";
 import type { Board } from "@/app/lib/types";
 import { COLOR_PALETTE } from "@/app/lib/types";
 import type { Color } from "@/app/lib/types";
+import { COLORS } from "@/app/lib/constants";
+import { apiFetch, apiPost } from "@/app/lib/api";
 import { BoardCard } from "./board-card";
 import { useProjectQuery } from "@/app/lib/hooks";
 
@@ -17,8 +19,6 @@ interface BoardWithPreview extends Board {
   itemCount: number;
   previewPaths: string[];
 }
-
-const BOARD_COLORS: Color[] = ["red", "blue", "emerald", "amber", "purple", "pink", "gray"];
 
 // ---------------------------------------------------------------------------
 // Boards Overview page
@@ -41,9 +41,7 @@ export default function BoardsPage() {
     setLoading(true);
     try {
       const url = `/api/entries/boards?preview=true${project ? `&project=${encodeURIComponent(project)}` : ""}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`${res.status}`);
-      const data = await res.json();
+      const data = await apiFetch<{ boards?: BoardWithPreview[] }>(url);
       setBoards(data.boards ?? []);
     } catch (err) {
       console.error("Failed to fetch boards:", err);
@@ -60,19 +58,13 @@ export default function BoardsPage() {
     setCreating(true);
     try {
       const url = `/api/entries/boards${project ? `?project=${encodeURIComponent(project)}` : ""}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "create-board",
-          board: { name: newBoardName.trim(), color: newBoardColor },
-        }),
+      await apiPost(url, {
+        action: "create-board",
+        board: { name: newBoardName.trim(), color: newBoardColor },
       });
-      if (res.ok) {
-        setNewBoardName("");
-        setShowCreateForm(false);
-        await fetchBoards();
-      }
+      setNewBoardName("");
+      setShowCreateForm(false);
+      await fetchBoards();
     } catch (err) {
       console.error("Failed to create board:", err);
     }
@@ -115,7 +107,7 @@ export default function BoardsPage() {
             {/* Color picker */}
             <div className="flex items-center gap-2">
               <span className="text-xs text-text-tertiary">Color:</span>
-              {BOARD_COLORS.map((c) => (
+              {COLORS.map((c) => (
                 <button
                   key={c}
                   onClick={() => setNewBoardColor(c)}

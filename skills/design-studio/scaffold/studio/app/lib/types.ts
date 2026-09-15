@@ -64,6 +64,10 @@ export type Importance = "invalidated" | "signal" | "assumption" | "guiding" | "
 export type RelationType = "related" | "inspired_by" | "builds_on" | "contradicts";
 export type AttachmentType = "image" | "screenshot" | "thumbnail" | "video_ref";
 
+export function isImageAttachment(type?: string): boolean {
+  return type === "image" || type === "screenshot";
+}
+
 export interface Entry {
   id: string;
   kind: EntryKind;

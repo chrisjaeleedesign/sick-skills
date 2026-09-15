@@ -8,6 +8,7 @@ import { BankItem } from "@/app/bank/bank-item";
 import { FilterBar } from "@/app/bank/filter-bar";
 import { useBankItems } from "@/app/bank/use-bank-items";
 import { useProjectQuery } from "@/app/lib/hooks";
+import { apiPost } from "@/app/lib/api";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -56,14 +57,10 @@ export function BankDrawer({ open, onClose, boardId, onItemAdded, existingItemId
     async (entryId: string) => {
       if (existingItemIds.has(entryId)) return;
       try {
-        await fetch("/api/entries/boards", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "add-item",
-            board_id: boardId,
-            entry_id: entryId,
-          }),
+        await apiPost("/api/entries/boards", {
+          action: "add-item",
+          board_id: boardId,
+          entry_id: entryId,
         });
         onItemAdded();
       } catch (err) {

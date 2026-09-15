@@ -10,6 +10,7 @@ import { FilterBar } from "./filter-bar";
 import { EntryDetail } from "@/app/components/entry-detail";
 import { useBankItems } from "./use-bank-items";
 import { useProjectQuery } from "@/app/lib/hooks";
+import { apiPost } from "@/app/lib/api";
 
 const PANEL_WIDTH = 520;
 
@@ -51,11 +52,7 @@ export default function BankPage() {
   const handleDelete = useCallback(
     async (id: string) => {
       try {
-        await fetch("/api/entries", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "delete-entry", id }),
-        });
+        await apiPost("/api/entries", { action: "delete-entry", id });
         setSelectedId(null);
         handleRefresh();
       } catch (err) {
@@ -66,11 +63,7 @@ export default function BankPage() {
   );
 
   const handleHide = useCallback((id: string) => {
-    fetch("/api/entries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "update-entry", entry: { id, hidden: true } }),
-    })
+    apiPost("/api/entries", { action: "update-entry", entry: { id, hidden: true } })
       .then(() => setItems((prev) => prev.filter((item) => item.id !== id)))
       .catch(console.error);
   }, []);

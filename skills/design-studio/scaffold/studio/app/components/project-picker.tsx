@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useProjectQuery } from "@/app/lib/hooks";
+import { apiFetch } from "@/app/lib/api";
 
 const STORAGE_KEY = "pebble-studio-project";
 
@@ -15,8 +16,7 @@ export function ProjectPicker() {
   const restoredRef = useRef(false);
 
   useEffect(() => {
-    fetch("/api/manifest/projects")
-      .then((r) => (r.ok ? r.json() : []))
+    apiFetch<string[]>("/api/manifest/projects")
       .then((data) => setProjects(Array.isArray(data) ? data : []))
       .catch(() => {});
   }, []);

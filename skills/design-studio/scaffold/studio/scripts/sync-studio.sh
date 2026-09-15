@@ -102,6 +102,17 @@ RSYNC_EXCLUDES=(
   --exclude='tsconfig.tsbuildinfo'
 )
 
+BACKUP_EXCLUDES=(
+  --exclude='.sync-backups/'
+  --exclude='.next/'
+  --exclude='node_modules/'
+  --exclude='dist/'
+  --exclude='.tw-input-*.css'
+  --exclude='.DS_Store'
+  --exclude='public/thumbs/'
+  --exclude='tsconfig.tsbuildinfo'
+)
+
 # ---------------------------------------------------------------------------
 # Validate exclusions catch prototypes
 # ---------------------------------------------------------------------------
@@ -141,7 +152,8 @@ create_backup() {
   local backup_path="$backup_dir/$(basename "$target")-$timestamp"
 
   echo "Creating backup at $backup_path ..."
-  cp -r "$target" "$backup_path"
+  mkdir -p "$backup_path"
+  rsync -a "${BACKUP_EXCLUDES[@]}" "$target/" "$backup_path/"
 
   # Clean old backups (keep last 5)
   local count

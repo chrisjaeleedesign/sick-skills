@@ -12,6 +12,7 @@ import type { BankItemData } from "@/app/bank/bank-item";
 import { EntryDetail } from "@/app/components/entry-detail";
 import { BankDrawer } from "../bank-drawer";
 import { useProjectQuery } from "@/app/lib/hooks";
+import { apiFetch, apiPost } from "@/app/lib/api";
 
 const PANEL_WIDTH = 520;
 
@@ -30,9 +31,7 @@ export default function BoardDetailPage() {
   const fetchBoard = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/entries/boards?id=${id}&enriched=true`);
-      if (!res.ok) throw new Error(`${res.status}`);
-      const data = await res.json();
+      const data = await apiFetch<{ board: Board; entries?: BankItemData[] }>(`/api/entries/boards?id=${id}&enriched=true`);
       setBoard(data.board);
       const enrichedEntries: BankItemData[] = data.entries ?? [];
       setBoardItemIds(new Set(enrichedEntries.map((e) => e.id)));
@@ -50,11 +49,7 @@ export default function BoardDetailPage() {
   const handleDelete = useCallback(
     async (entryId: string) => {
       try {
-        await fetch("/api/entries", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "delete-entry", id: entryId }),
-        });
+        await apiPost("/api/entries", { action: "delete-entry", id: entryId });
         setSelectedId(null);
         handleRefresh();
       } catch (err) {

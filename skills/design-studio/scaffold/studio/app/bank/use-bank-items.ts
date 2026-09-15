@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import type { BankItemData } from "./bank-item";
+import { apiFetch } from "@/app/lib/api";
 
 export function useBankItems() {
   const [items, setItems] = useState<BankItemData[]>([]);
@@ -11,7 +12,7 @@ export function useBankItems() {
     setLoading(true);
     try {
       const qs = new URLSearchParams({ view: "bank", ...params }).toString();
-      const data = await fetch(`/api/entries?${qs}`).then(r => r.json());
+      const data = await apiFetch<BankItemData[]>(`/api/entries?${qs}`);
       setItems(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Failed to fetch entries:", err);

@@ -6,6 +6,7 @@ import type { Color } from "@/app/lib/types";
 import { COLOR_PALETTE } from "@/app/lib/types";
 import { FilterPopover, SelectItem } from "./filter-popover";
 import { useProjectQuery } from "@/app/lib/hooks";
+import { apiFetch, apiPost } from "@/app/lib/api";
 
 // ---------------------------------------------------------------------------
 // Filter config
@@ -147,8 +148,7 @@ export function FilterBar({ onFilterChange, compact }: FilterBarProps) {
   // Fetch metadata when project changes
   useEffect(() => {
     const url = project ? `/api/entries/meta?project=${encodeURIComponent(project)}` : "/api/entries/meta";
-    fetch(url)
-      .then((r) => r.json())
+    apiFetch<MetaData>(url)
       .then((data: MetaData) => {
         setAvailableFamilies(data.families ?? []);
         setAvailableProjects(data.projects ?? []);
@@ -160,8 +160,7 @@ export function FilterBar({ onFilterChange, compact }: FilterBarProps) {
   // Fetch saved filters when project changes
   useEffect(() => {
     const url = project ? `/api/saved-filters?project=${encodeURIComponent(project)}` : "/api/saved-filters";
-    fetch(url)
-      .then((r) => r.json())
+    apiFetch<{ filters?: SavedFilter[] }>(url)
       .then((data) => setSavedFilters(data.filters ?? []))
       .catch(console.error);
   }, [project]);
@@ -251,16 +250,9 @@ export function FilterBar({ onFilterChange, compact }: FilterBarProps) {
     };
     try {
       const url = `/api/saved-filters${project ? `?project=${encodeURIComponent(project)}` : ""}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "create", name, filter_json: state }),
-      });
-      if (res.ok) {
-        const saved = await res.json();
-        setSavedFilters((prev) => [...prev, saved]);
-        setSavingFilter(false);
-      }
+      const saved = await apiPost<SavedFilter>(url, { action: "create", name, filter_json: state });
+      setSavedFilters((prev) => [...prev, saved]);
+      setSavingFilter(false);
     } catch (err) {
       console.error(err);
     }

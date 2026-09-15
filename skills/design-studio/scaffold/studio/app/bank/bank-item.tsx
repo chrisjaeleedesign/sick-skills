@@ -3,7 +3,7 @@
 import { Star, Plus, Link2, EyeOff } from "lucide-react";
 import { motion } from "motion/react";
 import type { Color, EntryKind } from "@/app/lib/types";
-import { COLOR_PALETTE } from "@/app/lib/types";
+import { COLOR_PALETTE, isImageAttachment } from "@/app/lib/types";
 import { KindBadge } from "@/app/components/badges";
 
 // ---------------------------------------------------------------------------
@@ -34,10 +34,6 @@ interface BankItemProps {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function isImageAttachment(type?: string): boolean {
-  return type === "image" || type === "screenshot";
-}
 
 function BoardDots({ boards }: { boards?: BankItemData["boards"] }) {
   if (!boards || boards.length === 0) return null;

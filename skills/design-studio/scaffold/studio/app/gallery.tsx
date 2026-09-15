@@ -40,6 +40,7 @@ import type { Manifest, Family, Section, Settings } from "@/app/lib/manifest";
 import { COLOR_PALETTE } from "@/app/lib/types";
 import { FamilyCard } from "./family-card";
 import { GallerySidebar } from "./gallery-sidebar";
+import { apiPost } from "@/app/lib/api";
 
 // ---------------------------------------------------------------------------
 // SectionName (inline rename widget)
@@ -176,11 +177,9 @@ export function Gallery({ manifest, project = "default" }: { manifest: Manifest;
     if (updates.settings?.showThumbnails !== undefined)
       setShowThumbnails(updates.settings.showThumbnails);
     pendingRef.current = pendingRef.current.then(() =>
-      fetch(`/api/manifest?project=${encodeURIComponent(project)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updates),
-      }).then(() => {}).catch(console.error)
+      apiPost(`/api/manifest?project=${encodeURIComponent(project)}`, updates)
+        .then(() => {})
+        .catch(console.error)
     );
   }, [project]);
 

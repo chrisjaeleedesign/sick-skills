@@ -3,8 +3,9 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { X, Plus, Clock, Link2, Trash2 } from "lucide-react";
 import type { Entry, Revision, Attachment, EntryRelation, Importance } from "@/app/lib/types";
-import { COLOR_PALETTE } from "@/app/lib/types";
+import { COLOR_PALETTE, isImageAttachment } from "@/app/lib/types";
 import { IMPORTANCE_OPTIONS } from "@/app/lib/constants";
+import { apiFetch, apiPost } from "@/app/lib/api";
 import { TagPill, FamilyBadge, KindBadge, ImportanceBadge } from "@/app/components/badges";
 
 // ---------------------------------------------------------------------------
@@ -15,10 +16,6 @@ interface EntryDetailData extends Entry {
   revisions: Revision[];
   attachments: Attachment[];
   relations: EntryRelation[];
-}
-
-function isImageAttachment(type: string): boolean {
-  return type === "image" || type === "screenshot";
 }
 
 function RevisionForm({ onSubmit, onCancel }: { onSubmit: (body: string) => void; onCancel: () => void }) {
@@ -101,9 +98,7 @@ export function EntryDetail({
   const fetchDetail = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/entries?id=${entryId}`);
-      if (!res.ok) throw new Error(`${res.status}`);
-      setData(await res.json());
+      setData(await apiFetch<EntryDetailData>(`/api/entries?id=${entryId}`));
     } catch (err) {
       console.error(err);
     }
@@ -118,11 +113,7 @@ export function EntryDetail({
   }, []);
 
   async function postAction(action: string, payload: Record<string, unknown>) {
-    await fetch("/api/entries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, ...payload }),
-    });
+    await apiPost("/api/entries", { action, ...payload });
     fetchDetail();
     onUpdate();
   }
