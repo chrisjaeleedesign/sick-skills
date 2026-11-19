@@ -2,11 +2,11 @@
 
 Chris's default look for software UIs: operator consoles, dashboards, prototypes and agent UIs. Use it on any surface that no project design file covers. The practices and standards that go with it are in [SKILL.md](SKILL.md).
 
-The original Control Center and Design Studio are the primary visual references: neutral greys and almost no fill, one blue accent, a system or Inter typeface, small radii and restrained surfaces. The WR reader is a secondary reference for shared interaction ideas; it does not set the layout or overall appearance. The references are bundled with this skill; access to those projects is not required.
+The original Control Center and Design Studio are the primary visual references: neutral greys and almost no fill, one blue accent, a system or Inter typeface, small radii and restrained surfaces. The references are bundled with this skill; access to those projects is not required.
 
 ## Visual references
 
-Read [the reference notes and screenshots](references/visual-references.md) when choosing or reviewing the default appearance. Start with the Control Center and Design Studio. Use WR for relevant interaction ideas, not as the default visual style. The notes distinguish preferred qualities, incidental details and known defects; screenshots are examples, not blanket approval of every element.
+Read [the reference notes and screenshots](references/visual-references.md) when choosing or reviewing the default appearance. Start with the Control Center and Design Studio. The notes distinguish preferred qualities, incidental details and known defects; screenshots are examples, not blanket approval of every element.
 
 ## Colour
 

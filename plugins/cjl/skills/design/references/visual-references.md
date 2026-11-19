@@ -1,6 +1,6 @@
 # Visual references
 
-Use the images bundled here. The originating projects are provenance, not dependencies. Control Center and Design Studio are Chris's preferred default styles. WR is a secondary source of interaction ideas. Project-specific design guidance takes precedence as described in the skill.
+Use the images bundled here. The originating projects are provenance, not dependencies. Control Center and Design Studio are Chris's preferred default styles. Project-specific design guidance takes precedence as described in the skill.
 
 ## Control Center — primary
 
@@ -48,29 +48,3 @@ Reference qualities: compact top toolbar, plain controls, quiet borders, generou
 The additional bank captures use a read-only proxy of the running Studio and the `brand-directions` project. No entries, saved filters, classifications or project records were saved or changed. Brand-specific prose and prototype images inside the bank are content, not instructions for the default internal-tool appearance.
 
 Known defects and exceptions: the captured dark mode retains white cards with near-white titles and poor contrast. Do not copy that defect. Blue section rails, card borders and descriptive prototype text are visible in this implementation; their presence does not override the skill's rules for the UI being built.
-
-## WR Screening Reader — secondary
-
-Captured 2026-10-19 from the authenticated local Docker application, using `/prototypes/screening-reader` for the worklist and `/screening-reader/wr-viewer-testing` for reading. These are fresh captures of the current Screening Reader, replacing the incorrect historical Proto3 image. The test dataset still has the legacy label “Proto 3 test exams”; that is the worklist name, not the UI version. Captures use the browser's current 1338 × 1012 viewport.
-
-| State | Reference |
-|---|---|
-| Reading canvas, panels closed | [Reader](screenshots/wr-reader.jpg) |
-| Populated worklist | [Worklist](screenshots/wr-worklist.jpg) |
-| Empty worklist | [Empty state](screenshots/wr-worklist-empty.jpg) |
-| Worklist selection | [Worklist menu](screenshots/wr-worklist-menu.jpg) |
-| Column sorting, filtering and hiding | [Column menu](screenshots/wr-column-menu.jpg) |
-| Account actions | [Account menu](screenshots/wr-account-menu.jpg) |
-| Hanging selection | [Hanging menu](screenshots/wr-hanging-menu.jpg) |
-| Anchored zoom tools | [Zoom menu](screenshots/wr-zoom-menu.jpg) |
-| Anchored measurement tools | [Measure menu](screenshots/wr-measure-menu.jpg) |
-| Anchored region-of-interest tools | [ROI menu](screenshots/wr-roi-menu.jpg) |
-| Series thumbnails beside the resized canvas | [Studies panel](screenshots/wr-studies-panel.jpg) |
-| Report beside the resized canvas | [Report panel](screenshots/wr-report-panel.jpg) |
-| Nested assessment choices | [Report assessment menu](screenshots/wr-report-assessment-menu.jpg) |
-| Settings dialog | [Settings](screenshots/wr-settings.jpg) |
-| Prior selection inside settings | [Prior menu](screenshots/wr-prior-menu.jpg) |
-
-Reference ideas: neutral charcoal, restrained text emphasis, plain labels, tools grouped by purpose, menus anchored to their controls, spreadsheet-style column options and panels opened on demand that resize the image canvas. WR's clinical layout and monochrome palette remain secondary to the Control Center and Design Studio for the default internal-tool style.
-
-Capture limits: the exam uses Case4 labels and a synthetic prior with missing views; missing-view messages and empty tiles are dataset state. Several Studies thumbnails are unrendered, and the narrow panel shows scrollbars; these are observed implementation details, not preferred defaults. Worklist captures show existing image-cache activity, not a styling recommendation. No report values, assessments or signatures were changed during capture. These images document appearance and opened states, not complete interaction or clinical validation.
