@@ -11,3 +11,6 @@ skills/design-studio/scaffold/studio/tsconfig.tsbuildinfo
 
 # KB workspace eval artifacts
 skills/kb-workspace/iteration-*/
+
+# Work screenshots stay local; this repo is public.
+plugins/cjl/skills/design/references/screenshots/wr-*

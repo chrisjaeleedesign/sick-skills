@@ -1,21 +1,22 @@
 ---
 name: design
-description: Chris's standards for any software interface, and the default visual system for internal tools such as operator consoles, dashboards, prototypes and agent tools. Use when designing, building or reviewing a UI. A project's own brand DESIGN.md takes precedence for external-facing work.
+description: Chris's practices and standards for designing, building or reviewing software UIs, with a bundled default look (DESIGN.md) for surfaces no project design file covers. A project's design file or guidance overrides either where it differs; ask Chris when the intended UI style is unclear. Also use it when Chris's design feedback should change a design file or this skill.
 ---
 
 # Design
 
-These are the rules Chris holds across every interface he uses or builds. They come from his reviews of the White Rabbit reading room (`WR/ohif-wr/DESIGN.md`), the CJL Studio design system (`personal-furniture/docs/design/DESIGN.md`, `WRITING.md`), the original Fabrication Control Center, and the Design Studio gallery.
+Chris's practices and standards for any software UI. His default look (colour, type, spacing, layout and components) is in [DESIGN.md](DESIGN.md), bundled with this skill.
 
-## Which rules apply
+## What applies
 
-- **Internal tools** (operator consoles, admin, dashboards, prototypes, agent UIs): this skill is the design system, unless the project has its own internal-tool DESIGN.md.
-- **External-facing work** (customer apps, websites, documents): the project's brand DESIGN.md sets the look. The standards below still apply.
-- If a rule here gives a poor result, or the work needs something not covered, ask Chris. Record his answer in the project's design doc, with his wording and the date.
+1. Find and read the project's design file (`DESIGN.md`, `design.md` or a design file in its documented location). Check which surfaces it covers.
+2. **Practices and standards:** follow this skill. Where the project's design file or other project guidance sets a different practice or standard, the project wins.
+3. **Look:** on a surface the project's design file covers, use the project's file. Where that file is silent, follow its own rule for gaps or ask Chris; do not mix in the default look. On any other surface, use the bundled [DESIGN.md](DESIGN.md). A missing project file alone does not require a question, and an external brand guide does not automatically apply to internal tools.
+4. **Unclear which UI or style applies:** ask Chris before choosing. Also ask when conflicting guidance cannot be resolved or a rule gives a poor result. Record his answer as [Learning from feedback](#learning-from-feedback) describes.
 
 ## How it should feel
 
-- **Calm.** Neutral greys and almost no fill. Nothing competes with the work: the image, the model, the sheet, the table.
+- **Calm.** Nothing competes with the work: the image, the model, the sheet, the table.
 - **Obvious.** Every control says what it does in words, looks like what it is, and behaves as it does in other software.
 - **Steady.** Controls never move, resize or relabel themselves when used. The layout is the same from one record to the next.
 - **Quiet until needed.** Panels and menus appear when asked for, then get out of the way.
@@ -35,7 +36,8 @@ These are the rules Chris holds across every interface he uses or builds. They c
 10. **Colour is a signal.** Neutral chrome. Red only for errors, blockers and destructive actions; yellow for warnings; green for passed checks and commits. No coloured status chrome beyond that.
 11. **Don't constrain the user.** No checklists, forced order or gates beyond what is truly required. Show a missing required item in place when the user tries to proceed.
 12. **Slow work is explicit.** Expensive recomputation runs from a button, not on every change. Show what is stale.
-13. **Works for long sessions.** Text ≥12 px, targets ≥32 px (≥40 px for touch or non-technical users), nothing hover-only, keyboard accelerators never the only way. Light and dark modes.
+13. **Works for long sessions.** Text ≥12 px, targets ≥32 px (≥40 px for touch or non-technical users), nothing hover-only, keyboard accelerators never the only way.
+14. **Clear order of importance.** Every screen shows what to look at first, then second, then the rest. If everything has the same weight, change the structure; do not adjust details.
 
 ## Words
 
@@ -44,49 +46,34 @@ These are the rules Chris holds across every interface he uses or builds. They c
 - Use "—" for unknown values, never placeholder text.
 - Numbers keep their units, right-aligned in tables, with tabular figures.
 
-## Internal-tool visual system
+## Placing a control
 
-The common ground of the original Control Center, the Design Studio gallery and the WR reader: neutral greys, one blue accent, a system or Inter typeface, small radii, flat surfaces. Accent values come from the original Control Center. The signal colours are a proposal until Chris approves them.
+Before adding or moving a control, decide where the user would expect to find it:
 
-| Role | Light | Dark |
-|---|---|---|
-| Page (behind tables and canvases) | `#f5f5f7` | `#141414` |
-| Surface (bars, panels, menus) | `#ffffff` | `#1c1c1e` |
-| Hover | `#f0f0f2` | `#262626` |
-| Selected | `#e4e4e7` | `#383838` |
-| Line | `#e2e2e7` | `#333333` |
-| Text | `#1d1d1f` | `#d1d1d6` (never pure white) |
-| Text muted | `#6e6e73` | `#a1a1a6` |
-| Text faint | `#8e8e93` | `#8a8a8a` |
-| Accent (primary action, focus, links) | `#0071e3` | `#0a84ff` |
-| Error / warning / pass | `#d70015` / `#b25000` / `#1d7a3e` | `#ff6961` / `#ffb340` / `#34c759` |
-
-- **Type:** the system stack (`-apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif`). Scale: 13 default · 12 secondary · 11 captions · 15 panel titles · 17 page title. Weight 600 for titles and the primary action; 400 for everything else. `font-variant-numeric: tabular-nums` for numbers, IDs and dates.
-- **Space:** 4 px base; 4, 8, 12, 16 inside panels; 24 between regions.
-- **Radius:** 6 px controls, 8 px panels and menus, 12 px dialogs.
-- **Depth:** flat. Hairlines separate regions. Menus and dialogs may carry one soft shadow; nothing else does.
-- **Motion:** 120–150 ms state changes only.
-
-## Layout
-
-- **One top bar** with where-am-I on the left (product · record), screen controls in the middle, and a fixed right end that holds the primary action. No toolbar rows stacked under it, and no footers.
-- **Steps or sections** as a segmented control or tabs in the top bar when the work moves through stages.
-- **Main canvas** takes the remaining space. Side panels open on demand and remember their open state.
-- **Tables:** sticky header, 32–40 px rows, hairline dividers, whole row clickable, sort by clicking the header, filters in a header menu.
-- **Settings:** a left-aligned column up to about 760 px, label on the left and control on the right.
-
-## Components
-
-- **Buttons, four kinds:** Primary (filled accent, one per screen) · Default (surface with a line border) · Quiet (no border until hover; navigation and icons) · Destructive (red text, with confirmation when the action can't be undone). Disabled buttons give their reason in a tooltip.
-- **Menus** open at their anchor, show the current item with a check, and close on Esc or an outside click.
-- **Inputs:** the label above or to the left of the field, a 32 px height, the unit inside the field, and a specific error below it only when the value is invalid.
-- **Dialogs:** centred, close with Esc, return focus to where it was. Use them only for confirmations and short forms.
-- **A button that opens a side panel** uses the side-panel icon, never a chevron. Chevrons mean navigation.
+1. Identify what it acts on, where the user is working when they need it, and which existing actions it belongs with.
+2. Compare plausible locations. Prefer a clear relationship to the affected content and nearby related controls. For actions used together, minimize repeated pointer travel.
+3. Walk through the common interaction sequence to check the placement. Keep actions easy to discover and understand; a shorter mouse movement alone does not justify an unexpected location. Preserve stable control positions.
 
 ## Before delivering a UI
 
 1. Check the project's references and any prior decisions first.
-2. List every visible string, then cut what fails Standards 1–5.
-3. Take light and dark screenshots of each state: empty, loading, normal, error.
-4. Check that nothing moves when it is used, and that the main canvas is never covered.
-5. Show Chris the screenshots. Don't describe the design in place of showing it.
+2. Roast it. Look at the whole screen as a stranger and list what is confusing or has the same weight as everything around it. Fix that before the steps below.
+3. List every visible string, then cut what fails Standards 1–5.
+4. Take screenshots of each state: empty, loading, normal, error, in every colour mode the design has.
+5. Check that nothing moves when it is used, and that the main canvas is never covered.
+6. Show Chris the screenshots. Don't describe the design in place of showing it.
+
+## Learning from feedback
+
+Chris is standardizing how his tools are designed so that agents need less correction over time. A lesson that stays in the chat is gone for the next agent, so when one will matter again, get it written where that agent will read it.
+
+Consider this when Chris corrects or rejects a design, approves one after a redo, asks how to stop a mistake recurring, or when the work needed something no design file covers.
+
+1. **Is it reusable?** A one-off adjustment stays in the work. A lesson is reusable when Chris states it as a rule, asks for it to be recorded, or makes the same kind of correction a second time. On that second time, say so and propose recording it.
+2. **Is it already written?** Search the project's design file and this skill first. If a rule already covers it, the rule was missed or unclear: fix the work, and propose sharpening the rule only if its wording caused the miss.
+3. **Where does it belong?** What is specific to this project (its brand, a product's layout, a deliberate exception to a standard) goes in the project's design file. What would hold in any of Chris's projects goes in this skill: a practice or standard in `SKILL.md`, a default look in the bundled `DESIGN.md`. Put it in one place only, because a general rule copied into a project file drifts from the original. Ask when you cannot tell.
+4. **Write the principle, not the fixes.** One or two plain sentences, close to Chris's own words, that would have prevented the problem. The specific changes made in the work are an example of the principle, not rules to list: point to the work and leave its sizes and positions out. A proposal that runs past a few lines is listing fixes, so look for the one idea behind them. Narrow rules fit one screen and pile up until nobody reads the file.
+5. **Propose, then wait.** Show the exact text and the file it goes in, and leave the file alone until Chris says yes. These files steer every later agent, so a wrong rule costs more than a wrong screen. If the project sets its own procedure for changing its design file, follow that.
+6. **Apply it cleanly.** Edit the section it belongs to before adding a new one, and remove or reword what it replaces so the file does not contradict itself. State the rule plainly in the design file, without naming Chris or the date. His wording and the date belong in the project's decision record, if it has one.
+
+A project with no design file gets one only when a project-specific lesson needs a home. It holds what differs from the defaults here, nothing more.

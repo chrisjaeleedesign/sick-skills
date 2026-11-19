@@ -1,6 +1,6 @@
 interface:
   display_name: "CJL: Design"
-  short_description: "Chris's UI standards and internal-tool design system"
-  default_prompt: "Use $design to design or review this interface."
+  short_description: "UI practices and standards, with a default look"
+  default_prompt: "Use $design to design or review this interface, checking the project's design file first."
 policy:
   allow_implicit_invocation: true
