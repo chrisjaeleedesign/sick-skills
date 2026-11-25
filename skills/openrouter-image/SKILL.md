@@ -30,14 +30,14 @@ Image aliases live in `config/models.yaml`.
 Generate:
 
 ```bash
-python3 /Volumes/Misc/sick-skills/skills/openrouter-image/scripts/openrouter_image.py \
+python3 ~/.agents/skills/openrouter-image/scripts/openrouter_image.py \
   --content "A clean product render of a matte black accountability device on a white desk"
 ```
 
 Edit/reference:
 
 ```bash
-python3 /Volumes/Misc/sick-skills/skills/openrouter-image/scripts/openrouter_image.py \
+python3 ~/.agents/skills/openrouter-image/scripts/openrouter_image.py \
   --content "Keep the layout, change the device to translucent blue plastic" \
   --attach /absolute/path/reference.png
 ```
@@ -45,7 +45,7 @@ python3 /Volumes/Misc/sick-skills/skills/openrouter-image/scripts/openrouter_ima
 Use a specific model:
 
 ```bash
-python3 /Volumes/Misc/sick-skills/skills/openrouter-image/scripts/openrouter_image.py \
+python3 ~/.agents/skills/openrouter-image/scripts/openrouter_image.py \
   --model gpt-image \
   --content "Minimal editorial hero image for an AI accountability coach"
 ```
@@ -53,7 +53,7 @@ python3 /Volumes/Misc/sick-skills/skills/openrouter-image/scripts/openrouter_ima
 JSON output:
 
 ```bash
-python3 /Volumes/Misc/sick-skills/skills/openrouter-image/scripts/openrouter_image.py \
+python3 ~/.agents/skills/openrouter-image/scripts/openrouter_image.py \
   --json \
   --content "A square app icon, pebble shape, clean high-contrast background"
 ```
@@ -62,7 +62,7 @@ python3 /Volumes/Misc/sick-skills/skills/openrouter-image/scripts/openrouter_ima
 
 Images are saved under the current working directory's `.agents/model-calls/images/` by default. Run the command from the user's active workspace, not from the skill repo, unless the user explicitly wants outputs under the skill repo.
 
-The CLI refuses to use the default output path when it is run from `/Volumes/Misc/sick-skills`; pass `--output-dir` only if the user explicitly wants that.
+The CLI refuses to use the default output path when it is run from inside the sick-skills repository; pass `--output-dir` only if the user explicitly wants that.
 
 Return the absolute image path(s) to the user. In Codex desktop, show the image with Markdown when useful:
 

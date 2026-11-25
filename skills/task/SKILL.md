@@ -11,7 +11,7 @@ outcome is not sufficient.
 
 ## Storage and tools
 
-LifeOS is the single task store: /Volumes/Misc/life_os/my-life/tasks.
+LifeOS is the single task store: /Volumes/main/Documents/projects/life_os/my-life/tasks.
 Projects are existing canonical pages, not repositories. Use the bundled Bun
 client from any workspace; it delegates every operation to the LifeOS service.
 Resolve <skill-dir> to this skill's directory:

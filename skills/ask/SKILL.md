@@ -30,10 +30,10 @@ python3 <ask-skill-dir>/scripts/ask.py --model gpt5 --content "Question here"
 Use the real path to this skill directory. In this repo it is usually:
 
 ```bash
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py --model gpt5 --content "Question here"
+python3 ~/.agents/skills/ask/scripts/ask.py --model gpt5 --content "Question here"
 ```
 
-Run commands from the user's active workspace. New and branched conversations are saved under the current working directory's `.agents/model-calls/`. The CLI refuses to create default conversation files when run from `/Volumes/Misc/sick-skills`.
+Run commands from the user's active workspace. New and branched conversations are saved under the current working directory's `.agents/model-calls/`. The CLI refuses to create default conversation files when run from inside the sick-skills repository.
 
 ## Intent Handling
 

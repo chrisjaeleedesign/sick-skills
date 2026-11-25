@@ -27,38 +27,38 @@ Run `ask.py` from the target workspace. New and branched conversations are saved
 
 ```bash
 # Simple question
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --model gpt5 --content "What's the best approach for rate limiting?"
 
 # Built-in persona
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --model sonnet --persona devils-advocate \
   --content "Challenge this architecture decision" \
   --id arch-review --tag architecture
 
 # Custom inline persona
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --model spark --persona "a grumpy DBA who hates unnecessary joins" \
   --content "Review this schema"
 
 # Flow metadata
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --flow wide --model gpt5 \
   --content "How should we handle caching?" \
   --id caching-exploration
 
 # Continue a conversation
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --continue .agents/model-calls/2026-03-30_arch-review.jsonl \
   --content "What about the scaling concerns?"
 
 # Branch from exchange 2
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --branch .agents/model-calls/2026-03-30_arch-review.jsonl \
   --from 2 --content "What if we used event sourcing instead?"
 
 # Show a conversation
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --show .agents/model-calls/2026-03-30_arch-review.jsonl
 ```
 
@@ -110,7 +110,7 @@ When the user references an image or file, attach a stable path:
 ```bash
 mkdir -p .agents/media
 cp /var/folders/.../paste-image.png .agents/media/screenshot.png
-python3 /Volumes/Misc/sick-skills/skills/ask/scripts/ask.py \
+python3 ~/.agents/skills/ask/scripts/ask.py \
   --model gpt5 \
   --content "Review this UI." \
   --attach .agents/media/screenshot.png

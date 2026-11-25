@@ -9,7 +9,7 @@ const script = path.resolve(import.meta.dir, "../scripts/task.ts");
 const temporaryRoots: string[] = [];
 const env = { ...process.env, GIT_AUTHOR_NAME: "Task Test", GIT_AUTHOR_EMAIL: "task-test@example.invalid",
   GIT_COMMITTER_NAME: "Task Test", GIT_COMMITTER_EMAIL: "task-test@example.invalid" };
-const serviceRoot = process.env.CJL_LIFE_OS_ROOT || "/Volumes/Misc/life_os";
+const serviceRoot = process.env.CJL_LIFE_OS_ROOT || "/Volumes/main/Documents/projects/life_os";
 function git(root: string, ...args: string[]) {
   return execFileSync("git", ["-C", root, ...args], { env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 }

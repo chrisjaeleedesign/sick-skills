@@ -15,7 +15,7 @@ executable is installed.
     task show --path "tasks/Exact requested wording.md"
 
 setup only validates the existing LifeOS vault. The default checkout is
-/Volumes/Misc/life_os; CJL_LIFE_OS_ROOT relocates it. Missing LifeOS or the retired
+/Volumes/main/Documents/projects/life_os; CJL_LIFE_OS_ROOT relocates it. Missing LifeOS or the retired
 CJL_TASK_VAULT setting fails without creating another store.
 
 projects returns existing active/backlog project pages and an optional suggestion
