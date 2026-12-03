@@ -10,7 +10,8 @@ set -euo pipefail
 #   SKILLS_TARGETS=path1:path2 bash install.sh   # override via env var
 #   bash install.sh --help
 #
-# Default targets: ~/.claude/skills and ~/.codex/skills
+# Default targets: ~/.claude/skills, ~/.codex/skills and ~/.agents/skills
+# (skill docs call their scripts through ~/.agents/skills/<skill>/scripts/)
 # Any agent that follows the <skill-name>/SKILL.md convention can be added.
 #
 # Per target, this script:
@@ -27,6 +28,7 @@ SKILLS_SRC="$REPO_DIR/skills"
 DEFAULT_TARGETS=(
     "$HOME/.claude/skills"
     "$HOME/.codex/skills"
+    "$HOME/.agents/skills"
 )
 
 print_help() {

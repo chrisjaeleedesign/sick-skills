@@ -43,6 +43,22 @@ bash install.sh
 
 This symlinks each skill in `skills/<name>/` and `skills/<namespace>/<name>/` to configured global skill directories. Installed skill names remain flat. Safe to re-run; already-linked skills are skipped.
 
+## Keeping machines in sync
+
+GitHub `main` is the one source. Commit and push skill changes; each machine
+pulls them on its own.
+
+`scripts/sync.sh` pulls `main` (fast-forward only, and only when the clone is
+on `main`), reruns `install.sh` and refreshes Codex's copy of the CJL plugin.
+Claude Code reads CJL from `plugins/cjl` directly. A timer runs it every 15
+minutes:
+
+- Linux: `~/.config/systemd/user/sick-skills-sync.{service,timer}`; logs in `journalctl --user -u sick-skills-sync`.
+- macOS: `~/Library/LaunchAgents/com.cjl.sick-skills-sync.plist`; logs in `~/Library/Logs/sick-skills-sync.log`.
+
+A machine needs `~/.agents/` to exist, because skill docs call scripts through
+`~/.agents/skills/`. On the Mac, `~/.claude` already points there.
+
 ## Adding a new skill
 
 1. Create `skills/<name>/SKILL.md` or `skills/<namespace>/<name>/SKILL.md` with intent routing and instructions
