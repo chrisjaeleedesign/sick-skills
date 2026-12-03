@@ -1,0 +1,6 @@
+interface:
+  display_name: "CJL: Fill Me In"
+  short_description: "Catch Chris up like a coworker joining the thread"
+  default_prompt: "Use $fill-me-in to catch me up on where this work stands and what waits on me."
+policy:
+  allow_implicit_invocation: true
