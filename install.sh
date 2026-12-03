@@ -6,7 +6,7 @@ set -euo pipefail
 # Usage:
 #   bash install.sh                              # install into default targets
 #   bash install.sh --target /path/to/skills     # override; repeatable
-#   bash install.sh --skill task                # install only this skill; no prune
+#   bash install.sh --skill ask                 # install only this skill; no prune
 #   SKILLS_TARGETS=path1:path2 bash install.sh   # override via env var
 #   bash install.sh --help
 #
