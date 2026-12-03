@@ -50,11 +50,14 @@ pulls them on its own.
 
 `scripts/sync.sh` pulls `main` (fast-forward only, and only when the clone is
 on `main`), reruns `install.sh` and refreshes Codex's copy of the CJL plugin.
-Claude Code reads CJL from `plugins/cjl` directly. A timer runs it every 15
-minutes:
+Claude Code reads CJL from `plugins/cjl` directly.
 
-- Linux: `~/.config/systemd/user/sick-skills-sync.{service,timer}`; logs in `journalctl --user -u sick-skills-sync`.
-- macOS: `~/Library/LaunchAgents/com.cjl.sick-skills-sync.plist`; logs in `~/Library/Logs/sick-skills-sync.log`.
+A systemd timer on the shop computer runs it every 15 minutes, first on the
+shop, then on the Mac over SSH
+(`~/.config/systemd/user/sick-skills-sync.{service,timer}`; logs in
+`journalctl --user -u sick-skills-sync`). The Mac has no timer of its own:
+macOS does not let background jobs read `/Volumes/main`, but SSH sessions can.
+When the shop is off, the Mac keeps its last copy.
 
 A machine needs `~/.agents/` to exist, because skill docs call scripts through
 `~/.agents/skills/`. On the Mac, `~/.claude` already points there.
