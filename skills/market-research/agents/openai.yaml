@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $market-research to create a local research brief for this idea, company, product, or market question."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

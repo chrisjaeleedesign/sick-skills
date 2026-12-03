@@ -1,0 +1,6 @@
+interface:
+  display_name: "CJL: Show Me the Facts"
+  short_description: "Separate evidence from assumptions and choices"
+  default_prompt: "Use $show-me-the-facts to give me the facts and uncertainties I need to decide."
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 ---
 name: market-research
-description: Create local, source-grounded market research artifacts for ideas, companies, products, categories, competitors, substitutes, positioning, pricing, distribution, customer pain, traction, or strategic decisions. Use when the user wants a flexible research brief rather than a fixed competitor spreadsheet.
+description: Create local, source-grounded market research artifacts. Use only when the user explicitly invokes $market-research; do not invoke for ordinary research or business questions.
 ---
 
 # Market Research
@@ -223,7 +223,7 @@ Avoid:
 Run:
 
 ```bash
-node /Volumes/Misc/sick-skills/skills/market-research/scripts/validate-artifact.mjs .agents/artifacts/market-research-<slug>
+node ~/.agents/skills/market-research/scripts/validate-artifact.mjs .agents/artifacts/market-research-<slug>
 ```
 
 Fix errors before finalizing. Warnings are allowed only when they are intentional and mentioned in the final answer.

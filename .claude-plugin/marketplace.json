@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "personal",
+  "description": "Chris Lee's local plugins",
+  "owner": {
+    "name": "Chris Lee"
+  },
+  "plugins": [
+    {
+      "name": "cjl",
+      "description": "Implement, debug, audit, simplify, set up, and hand off Chris's software work.",
+      "source": "./plugins/cjl",
+      "category": "productivity"
+    }
+  ]
+}

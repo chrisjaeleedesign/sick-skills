@@ -1,15 +1,15 @@
 {
   "name": "cjl",
-  "version": "0.1.0+codex.20260915163311",
-  "description": "Implement, debug, audit, simplify, set up, and hand off Chris's software work.",
+  "version": "0.1.0+codex.20260920215951",
+  "description": "Support Chris's software work and evidence-based decisions without taking over the decision.",
   "author": {
     "name": "Chris Lee"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "CJL",
-    "shortDescription": "Composable software work and review skills",
-    "longDescription": "CJL provides explicit, composable skills for implementation, debugging, maintainability audits, behavior-preserving simplification, repository guidance, and topic-scoped handoffs.",
+    "shortDescription": "Software work and evidence-first decisions",
+    "longDescription": "CJL provides explicit, composable skills for implementation, debugging, maintainability audits, behavior-preserving simplification, repository guidance, topic-scoped handoffs, and fact-first decision support.",
     "developerName": "Chris Lee",
     "category": "Productivity",
     "capabilities": [

@@ -14,10 +14,10 @@ behavior an agent already knows. Ordinary requests should use no special skill.
 ## Skills
 
 - **ask** — External text-model perspectives with personas, flows, attachments, and JSONL conversation history.
-- **caveman** — Explicit-only compressed chat mode with normal-prose safety boundaries.
 - **creator-content-scrape-store** — Operates the local X and Instagram ingestion store.
 - **design-studio** — Prototype, feedback, iteration, and implementation-handoff workflow.
 - **design-studio-setup** — Installs, updates, repairs, and synchronizes Design Studio workspaces.
+- **jev-compact** — Compact Codex and Claude Code transcripts with Jev classification and Luna summaries; an optional prompt controls what to retain.
 - **market-research** — Creates local, cited research artifacts for market decisions.
 - **matter-of-fact-writing** — Explicit factual, neutral, low-rhetoric writing mode.
 - **openrouter-image** — OpenRouter image generation and editing through the shared model runtime.
@@ -33,7 +33,7 @@ Imported third-party or workspace-local skills should include an `ATTRIBUTION.md
 
 The retained skills under `skills/mattpocock/` are derived from Matt Pocock's
 MIT-licensed [mattpocock/skills](https://github.com/mattpocock/skills)
-repository. Caveman has separate attribution in `skills/caveman/ATTRIBUTION.md`.
+repository.
 
 ## Install
 
