@@ -38,6 +38,7 @@ Chris's practices and standards for any software UI. His default look (colour, t
 12. **Slow work is explicit.** Expensive recomputation runs from a button, not on every change. Show what is stale.
 13. **Works for long sessions.** Text ≥12 px, targets ≥32 px (≥40 px for touch or non-technical users), nothing hover-only, keyboard accelerators never the only way.
 14. **Clear order of importance.** Every screen shows what to look at first, then second, then the rest. If everything has the same weight, change the structure; do not adjust details.
+15. **Screens match the model.** A screen that follows a process shows its states with the same names as the state drawings, and its buttons are the arrows between them.
 
 ## Words
 
