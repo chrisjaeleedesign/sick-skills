@@ -1,0 +1,7 @@
+interface:
+  display_name: "Flow Chart"
+  short_description: "Create readable top-to-bottom D2 ELK diagrams"
+  default_prompt: "Use $flow-chart to create or revise this D2 workflow so it reads cleanly from start to finish."
+
+policy:
+  allow_implicit_invocation: false
