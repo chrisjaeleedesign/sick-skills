@@ -17,6 +17,7 @@ behavior an agent already knows. Ordinary requests should use no special skill.
 - **creator-content-scrape-store** — Operates the local X and Instagram ingestion store.
 - **design-studio** — Prototype, feedback, iteration, and implementation-handoff workflow.
 - **design-studio-setup** — Installs, updates, repairs, and synchronizes Design Studio workspaces.
+- **icm-architect** — Designs or restructures a folder or repository so its layout tells an agent where to go and what to read (Interpretable Context Methodology). Third-party, MIT; see its `ATTRIBUTION.md`.
 - **jev-compact** — Compact Codex and Claude Code transcripts with Jev classification and Luna summaries; an optional prompt controls what to retain.
 - **market-research** — Creates local, cited research artifacts for market decisions.
 - **matter-of-fact-writing** — Explicit factual, neutral, low-rhetoric writing mode.
