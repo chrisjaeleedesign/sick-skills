@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # sync.sh — Bring this machine's skills up to date with GitHub.
 #
-# Pulls main, relinks skills (install.sh) and refreshes Codex's copy of the
-# CJL and Write plugins. Claude Code reads CJL straight from plugins/cjl, so it needs
-# nothing. Run by a timer on each machine; safe to run by hand.
+# Pulls main, relinks skills (install.sh) and installs the plugins (CJL, Write)
+# for Claude Code and Codex. Run by a timer; safe to run by hand. On a new
+# machine, clone this repo and run it once with --force.
 #
 # Usage: bash scripts/sync.sh [--force]   # --force relinks even with no new commits
 set -euo pipefail
@@ -28,8 +28,23 @@ fi
 echo "sync: $(git log --oneline -1)"
 
 bash install.sh >/dev/null
-if command -v codex >/dev/null; then
-    codex plugin add cjl@personal >/dev/null
-    codex plugin add write@personal >/dev/null
+
+# The plugins (CJL, Write), for each tool this machine has. Both commands are
+# safe to repeat. Claude Code reads a plugin straight from this folder once it
+# is installed; Codex keeps its own copy, so it is added again each time.
+PLUGINS=(cjl write)
+if command -v claude >/dev/null; then
+    claude plugin marketplace list 2>/dev/null | grep -q "$REPO_DIR" \
+        || claude plugin marketplace add "$REPO_DIR" >/dev/null
+    for plugin in "${PLUGINS[@]}"; do
+        claude plugin install "$plugin@personal" >/dev/null
+    done
 fi
-echo "sync: skills relinked, Codex CJL refreshed"
+if command -v codex >/dev/null; then
+    codex plugin marketplace list 2>/dev/null | grep -q "$REPO_DIR" \
+        || codex plugin marketplace add "$REPO_DIR" >/dev/null
+    for plugin in "${PLUGINS[@]}"; do
+        codex plugin add "$plugin@personal" >/dev/null
+    done
+fi
+echo "sync: skills relinked, plugins installed (${PLUGINS[*]})"

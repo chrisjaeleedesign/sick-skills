@@ -51,8 +51,15 @@ GitHub `main` is the one source. Commit and push skill changes; each machine
 pulls them on its own.
 
 `scripts/sync.sh` pulls `main` (fast-forward only, and only when the clone is
-on `main`), reruns `install.sh` and refreshes Codex's copy of the CJL plugin.
-Claude Code reads CJL from `plugins/cjl` directly.
+on `main`), reruns `install.sh`, and installs the CJL and Write plugins for
+Claude Code and Codex. Claude Code reads a plugin straight from `plugins/`;
+Codex keeps its own copy, which the script refreshes. When you change a plugin
+skill, bump the timestamp in its `.codex-plugin/plugin.json` so Codex takes
+the new copy.
+
+To set up a new machine: clone this repository, then run
+`bash scripts/sync.sh --force`. That gives it every skill and both plugins,
+the same way as the others.
 
 A systemd timer on the shop computer runs it every 15 minutes, first on the
 shop, then on the Mac over SSH
