@@ -1,0 +1,20 @@
+{
+  "name": "write",
+  "version": "0.1.0+codex.20261214170000",
+  "description": "Chris's writing styles: plain by default, with teaching, copy and friendly added when they fit.",
+  "author": {
+    "name": "Chris Lee"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Write",
+    "shortDescription": "Plain writing, with teaching, copy and friendly styles",
+    "longDescription": "Write provides four writing skills. Plain is the default for anything a person reads. Teaching is added when explaining something, copy for instructions and terms a customer follows, and friendly for messages to people outside the company.",
+    "developerName": "Chris Lee",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ],
+    "defaultPrompt": "Use Write: Plain for anything a person will read."
+  }
+}

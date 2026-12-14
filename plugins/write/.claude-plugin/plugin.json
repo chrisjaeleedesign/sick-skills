@@ -1,0 +1,8 @@
+{
+  "name": "write",
+  "version": "0.1.0",
+  "description": "Chris's writing styles: plain by default, with teaching, copy and friendly added when they fit.",
+  "author": {
+    "name": "Chris Lee"
+  }
+}

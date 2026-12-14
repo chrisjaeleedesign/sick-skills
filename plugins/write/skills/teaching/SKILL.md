@@ -1,9 +1,11 @@
 ---
-name: explain-like-im-stupid
-description: Explain work to the user in plain words, with pictures that point at the thing being discussed. Use when the user asks for an explanation or an update, says they are lost, or when you report a bug, a fix, or a change to a design or screen.
+name: teaching
+description: Explain something in plain words, with pictures that point at the thing being discussed. Use whenever the writing explains something, such as how a thing works, what went wrong, what changed, or a choice someone has to make. Also use when the user asks for an explanation or an update, or says they are lost. Not needed for a short answer.
 ---
 
-# Explain Like I'm Stupid
+# Teaching
+
+This was `explain-like-im-stupid`. `write:plain` is always on. Add this skill when you are explaining something.
 
 Assume the user has not seen the code, the files, the commands you ran, or
 their output. Build the explanation only from what the user can see: the
@@ -50,23 +52,29 @@ out side details, edge cases and history unless the user asks for them.
 
 ## 4. Use plain words
 
-Write so a fifth grader could follow it. When the project's `AGENTS.md` has
-writing rules or names a writing skill, follow them. The first time a file,
-setting or term appears, say what it does. Use an everyday example when the
-idea is abstract.
+Follow `write:plain`. In addition: the first time a file, setting or term
+appears, say what it does. Use an everyday example when the idea is
+abstract.
+
+## 5. Start and end cleanly
+
+Write no line about the reply itself, such as "Here's the context first" or
+"That line was shorthand". Start with the content. End with the one thing
+the user has to do, as words they can send back: "To merge it, reply
+'merge'."
 
 ## Tools
 
-Both are in `~/.agents/skills/explain-like-im-stupid/scripts/`.
+Both are in this skill's `scripts/` folder.
 
-- `node shot.mjs <url> <out.png> [wait-ms]`: screenshots a web page,
+- `node scripts/shot.mjs <url> <out.png> [wait-ms]`: screenshots a web page,
   including a 3D view. Does not change anything. It uses the Playwright
   installed in the project you run it from. For Fab Studio designs, use the
   sandbox on port 4174 (`npm run dev:sandbox` in `apps/control-center`); the
   script refuses `/f/` pages on production (fabrication.cjlstudio.com, port
   4173), because opening a family there can create a design record.
-- `python3 mark.py spec.json out.png`: adds boxes, ovals and labels, crops,
-  and puts images side by side with titles. The spec format is at the top of
-  the script. Needs Pillow.
+- `python3 scripts/mark.py spec.json out.png`: adds boxes, ovals and labels,
+  crops, and puts images side by side with titles. The spec format is at the
+  top of the script. Needs Pillow.
 
 Save working images in your scratchpad folder.

@@ -11,6 +11,12 @@
       "description": "Implement, debug, audit, simplify, set up, and hand off Chris's software work.",
       "source": "./plugins/cjl",
       "category": "productivity"
+    },
+    {
+      "name": "write",
+      "description": "Chris's writing styles: plain by default, with teaching, copy and friendly added when they fit.",
+      "source": "./plugins/write",
+      "category": "productivity"
     }
   ]
 }

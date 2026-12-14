@@ -2,7 +2,7 @@
 # sync.sh — Bring this machine's skills up to date with GitHub.
 #
 # Pulls main, relinks skills (install.sh) and refreshes Codex's copy of the
-# CJL plugin. Claude Code reads CJL straight from plugins/cjl, so it needs
+# CJL and Write plugins. Claude Code reads CJL straight from plugins/cjl, so it needs
 # nothing. Run by a timer on each machine; safe to run by hand.
 #
 # Usage: bash scripts/sync.sh [--force]   # --force relinks even with no new commits
@@ -30,5 +30,6 @@ echo "sync: $(git log --oneline -1)"
 bash install.sh >/dev/null
 if command -v codex >/dev/null; then
     codex plugin add cjl@personal >/dev/null
+    codex plugin add write@personal >/dev/null
 fi
 echo "sync: skills relinked, Codex CJL refreshed"
