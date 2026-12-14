@@ -39,6 +39,16 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2 });
 await page.goto(url, { waitUntil: "networkidle" });
 await page.waitForTimeout(Number(wait));
-await page.screenshot({ path: out });
+// The software renderer sometimes fails one capture ("Unable to capture
+// screenshot"). A second try a moment later works.
+for (let attempt = 1; ; attempt++) {
+  try {
+    await page.screenshot({ path: out });
+    break;
+  } catch (error) {
+    if (attempt === 3) throw error;
+    await page.waitForTimeout(1000);
+  }
+}
 await browser.close();
 console.log(out);
